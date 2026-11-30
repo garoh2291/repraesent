@@ -13,7 +13,7 @@ import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from "~
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/popover";
 import { ToggleGroup, ToggleGroupItem } from "~/components/ui/toggle-group";
 import { Drawer, DrawerContent, DrawerTitle } from "~/components/ui/drawer";
-import { PluginSettingsLoadingPage, ServicePauseToggle } from "~/components/wordpress/plugin-settings-chrome";
+import { PluginSettingsLoadingPage } from "~/components/wordpress/plugin-settings-chrome";
 import { PageShell, SectionCard } from "~/components/wordpress/fields";
 import { MAX_TAGS, pageTitle, readPreviewSpot, squashName, useTagManager, writePreviewSpot } from "./tag-manager-logic";
 import { SiteFrame, type FramePick } from "./site-frame";
@@ -401,7 +401,6 @@ export function ReTagManagerSettingsPage() {
             {l("intro", "Count clicks on any button or link of your website. Pick it on your page, give it a name, and the clicks show up in Results.")}
           </p>
         </div>
-        {pluginUuid ? <ServicePauseToggle pluginUuid={pluginUuid} /> : null}
       </div>
 
       {!tm.hasSite ? (

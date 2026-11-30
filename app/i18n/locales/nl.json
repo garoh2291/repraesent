@@ -45,7 +45,9 @@
     "you": "U",
     "copyFailed": "Kopiëren mislukt — selecteer de tekst en kopieer hem handmatig.",
     "retry": "Opnieuw proberen",
-    "saved": "Opgeslagen"
+    "saved": "Opgeslagen",
+    "choose": "Kiezen…",
+    "noMatches": "Niets gevonden."
   },
   "nav": {
     "home": "Startpagina",
@@ -3096,7 +3098,8 @@
       "utmContent": "UTM-inhoud",
       "utmMedium": "UTM-medium",
       "utmSource": "UTM-bron",
-      "utmTerm": "UTM-term"
+      "utmTerm": "UTM-term",
+      "adClick": "Advertentie"
     },
     "goal": {
       "download": "Bestand gedownload",
@@ -3134,7 +3137,8 @@
       "regions": "Regio's",
       "sources": "Bronnen",
       "topPages": "Meest bekeken",
-      "utm": "Campagnelinks (UTM)"
+      "utm": "Campagnelinks (UTM)",
+      "ads": "Advertenties"
     },
     "utm": {
       "campaign": "Campagne",
@@ -3143,7 +3147,133 @@
       "source": "Bron",
       "term": "Term"
     },
-    "comparedYear": "zelfde data vorig jaar"
+    "comparedYear": "zelfde data vorig jaar",
+    "ads": {
+      "google": "Je Google-advertentie",
+      "meta": "Je Facebook-/Instagram-advertentie",
+      "microsoft": "Je Microsoft-(Bing-)advertentie"
+    },
+    "everythingTitle": "Alles wat mensen op je site deden",
+    "read": {
+      "title": "Hoe je pagina's gelezen worden",
+      "hint": "Tijd per persoon, en hoe ver naar beneden ze kwamen",
+      "time": "Bestede tijd",
+      "depth": "Gelezen",
+      "empty": "Nog geen leesgegevens in deze periode. Ze verschijnen zodra mensen je pagina's bezoeken."
+    },
+    "goals": {
+      "title": "Je doelen",
+      "subtitle": "Wat je wilt dat mensen op je website doen",
+      "add": "Doel toevoegen",
+      "notReady": "Doelen worden voor je account ingericht. Kijk iets later nog eens.",
+      "loadFailed": "Je doelen zijn niet geladen.",
+      "emptyTitle": "Wat moeten mensen op je website doen?",
+      "emptyBody": "Kies het één keer en je ziet hier hoeveel mensen het deden — deze maand, vorige maand, wanneer je wilt.",
+      "addOther": "Iets anders…",
+      "added_toast": "Doel toegevoegd: {{label}}",
+      "removed": "Doel verwijderd: {{label}}",
+      "undo": "Ongedaan maken",
+      "people_one": "persoon",
+      "people_other": "mensen",
+      "share": "{{pct}}% van alle bezoekers",
+      "more": "Meer voor {{label}}",
+      "rename": "Naam wijzigen",
+      "remove": "Verwijderen",
+      "same": "gelijk aan eerder",
+      "more_than": "{{n}} meer dan eerder",
+      "fewer_than": "{{n}} minder dan eerder",
+      "nameTitle": "Geef dit doel een naam",
+      "addDescription": "Kies wat voor jou telt. De getallen ernaast zijn mensen in de periode die je bekijkt.",
+      "back": "Terug",
+      "saving": "Opslaan…",
+      "save": "Doel opslaan",
+      "nameLabel": "Naam op je pagina",
+      "peopleInPeriod_one": "persoon in deze periode",
+      "peopleInPeriod_other": "mensen in deze periode",
+      "cameFrom": "Waar ze vandaan kwamen",
+      "noneYet": "Niemand deed dit nog in deze periode.",
+      "whichPages": "Welke pagina's",
+      "where": "Op welke pagina",
+      "renamed": "Naam opgeslagen",
+      "renameTitle": "Naam van doel wijzigen",
+      "saveName": "Naam opslaan",
+      "searchLabel": "Pagina's en acties zoeken",
+      "searchPlaceholder": "Zoek een pagina of actie…",
+      "group": {
+        "yours": "Je doelen",
+        "ready": "Kant-en-klaar",
+        "pages": "Een pagina van je website",
+        "pageGroup": "Een groep pagina's",
+        "links": "Een aangeklikte link",
+        "events": "Iets anders wat mensen deden"
+      },
+      "noPages": "Nog geen bezochte pagina's in deze periode.",
+      "pageGroupHint": "Elke pagina waarvan het adres zo begint — bijvoorbeeld al je blogberichten.",
+      "pageGroupLabel": "Begin van het paginaadres",
+      "use": "Gebruiken",
+      "previewCount_one": "{{formatted}} persoon bezocht zo'n pagina in deze periode",
+      "previewCount_other": "{{formatted}} mensen bezochten zo'n pagina in deze periode",
+      "previewLoading": "Tellen…",
+      "searchEmpty": "Niets past bij “{{q}}”. Probeer een deel van het paginaadres, zoals “contact”.",
+      "added": "Toegevoegd",
+      "peopleShort_one": "{{formatted}} persoon",
+      "peopleShort_other": "{{formatted}} mensen",
+      "preset": {
+        "directions": "Route opgevraagd",
+        "whatsapp": "WhatsApp geopend",
+        "social": "Naar je sociale media gegaan",
+        "download": "Bestand gedownload"
+      },
+      "presetHint": {
+        "directions": "Tikte op een Google Maps- of Apple Kaarten-link",
+        "whatsapp": "Tikte op een WhatsApp-link",
+        "social": "Instagram, Facebook, YouTube, LinkedIn, TikTok…",
+        "download": "Een prijslijst, een pdf, een catalogus…"
+      },
+      "summary": {
+        "pageGroup": "Bezocht een pagina onder {{path}}",
+        "page": "Bezocht {{path}}",
+        "link": "Klikte op een link naar {{host}}",
+        "home": "Bezocht de homepage"
+      },
+      "removedSteps": "Ook weggehaald uit: {{lists}}"
+    },
+    "paths": {
+      "title": "Stappen naar je doel",
+      "subtitle": "Waar mensen onderweg stoppen",
+      "add": "Stappen toevoegen",
+      "removed": "Verwijderd: {{label}}",
+      "loadFailed": "Je stappen zijn niet geladen.",
+      "emptyTitle": "Zie waar mensen afhaken",
+      "emptyBody": "Zet de stappen onderweg op een rij — bijvoorbeeld homepage, prijzen, contactpagina — en zie hoeveel mensen van de ene naar de volgende komen.",
+      "edit": "Stappen wijzigen",
+      "nobody": "Niemand zette de eerste stap in deze periode. Probeer een langere periode of een andere eerste stap.",
+      "wentOn": "{{pct}}% ging verder",
+      "summary": "{{done}} van {{start}} mensen zetten elke stap ({{pct}}%).",
+      "saved": "Stappen opgeslagen",
+      "pickTitle": "Stap toevoegen",
+      "newTitle": "Stappen naar je doel",
+      "editTitle": "Stappen wijzigen",
+      "pickDescription": "Wat doen mensen daarna onderweg?",
+      "editDescription": "Mensen mogen tussendoor andere pagina's bezoeken. Een stap telt als die binnen een dag gebeurt.",
+      "needTwo": "Voeg minstens 2 stappen toe",
+      "count": "{{n}} van {{max}} stappen",
+      "save": "Stappen opslaan",
+      "nameLabel": "Naam",
+      "namePlaceholder": "Van homepage naar contact",
+      "up": "Omhoog",
+      "down": "Omlaag",
+      "removeStep": "Stap {{n}} verwijderen",
+      "full": "Meer stappen kan niet",
+      "addStep": "Stap toevoegen",
+      "stopped_one": "{{n}} stopte hier",
+      "stopped_other": "{{n}} stopten hier",
+      "example": "Voorbeeld",
+      "exampleHome": "Homepage",
+      "examplePrices": "Prijzen",
+      "exampleContact": "Contactpagina"
+    },
+    "filterWhatSearch": "Zoeken, bijv. land"
   },
   "closed": {
     "metaTitle": "Gebied gesloten - Repraesent",
@@ -4585,9 +4715,7 @@
       },
       "live": "Live",
       "liveTipPause": "Zet uit om te pauzeren. Er wordt niets verwijderd.",
-      "liveTipResume": "Gepauzeerd. Zet aan om weer live te gaan.",
-      "resumedFlash": "Weer live.",
-      "pausedFlash": "Gepauzeerd. Bezoekers zien het niet meer. Er is niets verwijderd."
+      "liveTipResume": "Gepauzeerd. Zet aan om weer live te gaan."
     },
     "reAppointment": {
       "actionSubtitle": "Wat er gebeurt wanneer op de knop wordt geklikt.",
@@ -4700,8 +4828,7 @@
         "url": "URL openen",
         "page": "Naar WP-pagina"
       },
-      "titleFallback": "CTA-knoppen",
-      "pauseHint": "Zet uit om te pauzeren. Je knoppen verdwijnen van je website tot je weer aanzet. Er wordt niets verwijderd."
+      "titleFallback": "CTA-knoppen"
     },
     "reCookie": {
       "acceptButtonColor": "Kleur accepteerknop",
@@ -4838,7 +4965,6 @@
       "noticesTitle": "Leveranciers- en mediameldingen",
       "retry": "Opnieuw proberen",
       "titleFallback": "AVG-cookiebanner",
-      "pauseHint": "Zet uit om te pauzeren. De cookiebanner en de trackingtags stoppen op je website tot je weer aanzet. Er wordt niets verwijderd.",
       "tagsOnSiteTitle": "Tags op je website",
       "tagsOnSiteDesc": "De banner toont ze onder hun groep. Toevoegen of wijzigen doe je in Website-instellingen.",
       "editTags": "Tags bewerken",
@@ -5018,7 +5144,6 @@
       },
       "titleFallback": "SEO-optimalisatie",
       "pauseHint": "Zet uit om te pauzeren. Je sitemap, zoektags en analytics-script stoppen op je website tot je weer aanzet. Er wordt niets verwijderd.",
-      "pauseHintTitles": "Zet uit om te pauzeren. Je paginatitels, beschrijvingen en social-voorbeelden stoppen op je website tot je weer aanzet. De sitemap en zoekmachinecodes in Website-instellingen blijven werken. Er wordt niets verwijderd.",
       "sitemapNoteCrawl": "De sitemap wordt automatisch opnieuw gemaakt wanneer je een pagina publiceert, bijwerkt of naar de prullenbak verplaatst. Zoekmachines halen hem op volgens hun eigen schema. Wil je dat een bepaalde pagina sneller wordt bekeken, gebruik dan URL-inspectie in Google Search Console en vraag indexering aan.",
       "statPagesInSitemap": "Pagina's in sitemap"
     },
@@ -5099,8 +5224,7 @@
         "size": "Stergrootte in px (12–128).",
         "link": "Zet op \"yes\" om de widget te omhullen met een link naar de Google-vermelding."
       },
-      "titleFallback": "Google-reviews",
-      "pauseHint": "Zet uit om te pauzeren. De sterrenbeoordeling verdwijnt van je website tot je weer aanzet. Er wordt niets verwijderd."
+      "titleFallback": "Google-reviews"
     },
     "signIn": "Inloggen op website",
     "signInError": "Website-adminaanmelding kon niet worden gestart. Controleer uw toegang tot deze site.",
@@ -5612,8 +5736,7 @@
       "newestWinsHint": "Zijn meerdere banners live op dezelfde positie, dan wordt de nieuwste getoond en blijven de andere verborgen.",
       "placementDropped": "De plaatsing “alleen via de shortcode” is niet bewaard — de re:banner-plugin van deze site moet worden bijgewerkt naar 1.4.0 of nieuwer. Tot die tijd blijft de banner bovenaan de pagina staan.",
       "renameBanner": "Banner hernoemen",
-      "alignTextHint": "Centreert de woorden in de paginakolom. Automatisch laat de uitlijning aan je thema over.",
-      "pauseHint": "Zet uit om alle banners in één keer te pauzeren. Bezoekers zien er geen tot je weer aanzet. Er wordt niets verwijderd."
+      "alignTextHint": "Centreert de woorden in de paginakolom. Automatisch laat de uitlijning aan je thema over."
     },
     "subtitlePlain": "Je website en alles wat eraan gekoppeld is.",
     "noSiteBodyPlain": "Je website is hier nog niet gekoppeld.",
@@ -5624,6 +5747,7 @@
         "addFirst": "Voeg deze taal eerst toe.",
         "unknownLanguage": "Deze taal kan nog niet vertaald worden.",
         "nothingChanged": "Er is niets veranderd sinds de laatste vertaling.",
+        "updateForScan": "Werk re:translate op uw website bij om die op wijzigingen te controleren.",
         "noPages": "Er zijn geen pagina's om te vertalen.",
         "sentenceGone": "Deze zin staat niet meer op de pagina. Open de pagina opnieuw om de huidige tekst te zien.",
         "noSite": "Er is geen website gekoppeld aan deze werkruimte.",
@@ -5640,7 +5764,9 @@
         "de-DE": "Duits (Duitsland)",
         "de-AT": "Duits (Oostenrijk)",
         "it-IT": "Italiaans",
-        "nl-NL": "Nederlands",
+        "nl-NL": "Nederlands (Nederland)",
+        "nl-BE": "Nederlands (België)",
+        "cs-CZ": "Tsjechisch",
         "ar-GULF": "Arabisch (Golf / Midden-Oosten)",
         "hy-AM": "Armeens (Oost-Armeens)",
         "ru-RU": "Russisch"
@@ -5712,9 +5838,9 @@
       "searchNoneFlagged": "Geen van de zinnen die het bekijken waard zijn bevat ‘{{query}}’. Toon alles om de hele pagina te doorzoeken.",
       "brief": "Wat de vertaler van deze pagina begreep",
       "emptyTranslation": "Schrijf een vertaling of annuleer.",
-      "keepMarkers": "Houd elke 〔 〕-markering precies één keer — ze houden links en vetgedrukte woorden op hun plek.",
+      "formattingLost": "De links in deze zin konden niet worden behouden. Annuleer en probeer het opnieuw.",
       "sentenceSaved": "Opgeslagen. Deze formulering wordt vanaf nu gebruikt.",
-      "markersHint": "Woorden tussen 〔1〕 en 〔/1〕 zijn een link of vetgedrukt. Verplaats de markeringen met de woorden mee; verwijder ze niet.",
+      "formattingHint": "Onderstreepte woorden zijn een link of vetgedrukt, en een punt is een regeleinde of pictogram. Pas gewoon de woorden aan; alles blijft op zijn plek.",
       "saveWording": "Formulering opslaan",
       "cancel": "Annuleren",
       "noTranslation": "Nog niet vertaald",
@@ -5723,7 +5849,6 @@
       "editWording": "Formulering wijzigen",
       "whyWording": "Waarom deze formulering?",
       "saved": "Opgeslagen.",
-      "pauseHint": "Alle bezoekers zien de originele pagina's tot je dit weer aanzet. Er wordt niets verwijderd.",
       "title": "Vertaling",
       "back": "Terug naar website",
       "subtitle": "Je website in meer talen",
@@ -5863,6 +5988,12 @@
         "estimate_other": "{{count}} pagina’s · ongeveer {{minutes}} min",
         "menuChanged": "Je menu of footer is veranderd",
         "newOrChanged": "Nieuw of bewerkt sinds de vorige keer",
+        "scan": "Zoeken naar wijzigingen",
+        "scanning": "{{done}} van {{total}} pagina's gecontroleerd…",
+        "scanHint": "Leest uw vertaalde pagina's opnieuw en vindt tekst die nog geen vertaling heeft, ook wijzigingen die re:translate niet heeft opgemerkt.",
+        "scanFound": "Nieuwe tekst op {{count}} pagina's. Vertaal die met de knop naast elke taal.",
+        "scanNone": "Geen nieuwe tekst gevonden. Uw vertaalde pagina's zijn up-to-date.",
+        "scanFailed": "{{count}} pagina's konden niet worden gelezen. Probeer het later opnieuw.",
         "state": {
           "live": "Live",
           "waiting": "Wacht op jou",
@@ -5919,9 +6050,7 @@
         "publishAllWorking": "Pagina's worden live gezet…",
         "publishedAll": "Alle wachtende pagina's staan nu live.",
         "publishedSome": "De andere pagina's staan live. Sommige konden niet worden aangepast: open ze onder 'Wacht op jou' om te zien waarom."
-      },
-      "resumed": "De vertalingen zijn weer live.",
-      "paused": "Vertalingen gepauzeerd. Bezoekers zien de originele pagina's."
+      }
     },
     "websiteSettings": {
       "metaTitle": "Website-instellingen",
@@ -5943,7 +6072,6 @@
       "consentRegionDesc": "Bezoekers in Europa zien de banner. Alle anderen krijgen de tags meteen.",
       "consentOff": "Nee, laad tags meteen",
       "consentOffDesc": "Geen cookiebanner. Alle tags laden voor elke bezoeker.",
-      "cookiePaused": "De cookiebanner-dienst is gepauzeerd, dus geen van deze tags laadt nu. Zet hem weer aan op de pagina van de cookiebanner.",
       "consentOffNote": "In de EU hebben tags die cookies plaatsen (Google Analytics, Google Ads, Meta Pixel) meestal toestemming van de bezoeker nodig. Kies dit alleen als je privacyregeling dat dekt.",
       "consentRegionNote": "We controleren het IP-adres van de bezoeker met een landenlijst op de server van je website, er wordt dus niets naar anderen gestuurd. Ligt het in Europa, of weten we het niet, dan verschijnt de banner. Zit je bedrijf in de EU, dan kunnen de regels voor al je bezoekers gelden; houd dan de banner voor iedereen.",
       "bannerLookPrefix": "Om het uiterlijk en de teksten van de banner te wijzigen, open",
@@ -6005,7 +6133,6 @@
       "comingSoon": "Bezoekers zien nu je ‘binnenkort online’-pagina, dus de afbeelding toont die pagina."
     },
     "websiteCode": {
-      "paused": "De cookiebanner-dienst is gepauzeerd, dus geen van deze code laadt nu. Zet hem weer aan op de pagina van de cookiebanner.",
       "title": "Code op je website",
       "subtitleAsk": "Plak de code die een tool je geeft en kies waar die komt. Code die cookies plaatst, wacht tot de bezoeker akkoord gaat.",
       "subtitleOff": "Plak de code die een tool je geeft en kies waar die komt. Er is geen cookiebanner, dus die laadt voor elke bezoeker.",
@@ -6146,7 +6273,6 @@
       "panelRadius": "Menu",
       "panelWidth": "Breedte van het menu",
       "panelWidthHint": "Op telefoons past het menu altijd op het scherm.",
-      "pauseHint": "Zet uit om te pauzeren. De toegankelijkheidsknop, de skiplink en de focusomlijning verdwijnen van uw website tot u weer aanzet. Er wordt niets verwijderd.",
       "placeDesc": "Waar de knop staat. Bezoekers kunnen hem voor zichzelf naar de andere kant verplaatsen.",
       "placeTitle": "Plaats",
       "previewClosed": "Alleen de knop",
@@ -6675,7 +6801,10 @@
       "product": "Product",
       "dataHint": "Waar het antwoord wordt opgeslagen, en de interne naam. Beide zijn al ingesteld.",
       "optionReorder": "Optie verplaatsen",
-      "optionRemove": "Optie verwijderen"
+      "optionRemove": "Optie verwijderen",
+      "phoneCountry": "Standaardland",
+      "phoneCountryAuto": "Automatisch (land van de bezoeker)",
+      "phoneCountryHint": "Automatisch kiest het land dat het apparaat van de bezoeker aangeeft, anders de taal van het formulier. Bezoekers kunnen het altijd wijzigen."
     },
     "design": {
       "title": "Ontwerp",

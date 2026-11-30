@@ -45,7 +45,9 @@
     "you": "You",
     "copyFailed": "Could not copy — select the text and copy it manually.",
     "retry": "Try again",
-    "saved": "Saved"
+    "saved": "Saved",
+    "choose": "Choose…",
+    "noMatches": "Nothing matches."
   },
   "nav": {
     "home": "Home",
@@ -3096,7 +3098,8 @@
       "utmContent": "UTM content",
       "utmMedium": "UTM medium",
       "utmSource": "UTM source",
-      "utmTerm": "UTM term"
+      "utmTerm": "UTM term",
+      "adClick": "Ad"
     },
     "goal": {
       "download": "Downloaded a file",
@@ -3134,7 +3137,8 @@
       "regions": "Regions",
       "sources": "Sources",
       "topPages": "Top pages",
-      "utm": "Campaign links (UTM)"
+      "utm": "Campaign links (UTM)",
+      "ads": "Ads"
     },
     "utm": {
       "campaign": "Campaign",
@@ -3143,7 +3147,133 @@
       "source": "Source",
       "term": "Term"
     },
-    "comparedYear": "same dates last year"
+    "comparedYear": "same dates last year",
+    "ads": {
+      "google": "Your Google ad",
+      "meta": "Your Facebook / Instagram ad",
+      "microsoft": "Your Microsoft (Bing) ad"
+    },
+    "everythingTitle": "Everything people did on your site",
+    "read": {
+      "title": "How people read your pages",
+      "hint": "Time spent per person, and how far down they got",
+      "time": "Time spent",
+      "depth": "Read",
+      "empty": "No reading data in this period yet. It appears as soon as people visit your pages."
+    },
+    "goals": {
+      "title": "Your goals",
+      "subtitle": "What you want people to do on your website",
+      "add": "Add a goal",
+      "notReady": "Goals are being set up for your account. Check back a little later.",
+      "loadFailed": "Your goals didn't load.",
+      "emptyTitle": "What should people do on your website?",
+      "emptyBody": "Pick it once and you'll see here how many people did it — this month, last month, any time.",
+      "addOther": "Something else…",
+      "added_toast": "Goal added: {{label}}",
+      "removed": "Goal removed: {{label}}",
+      "undo": "Undo",
+      "people_one": "person",
+      "people_other": "people",
+      "share": "{{pct}}% of all people",
+      "more": "More for {{label}}",
+      "rename": "Rename",
+      "remove": "Remove",
+      "same": "same as before",
+      "more_than": "{{n}} more than before",
+      "fewer_than": "{{n}} fewer than before",
+      "nameTitle": "Name this goal",
+      "addDescription": "Pick what counts for you. The numbers next to each are people in the period you're looking at.",
+      "back": "Back",
+      "saving": "Saving…",
+      "save": "Save goal",
+      "nameLabel": "Name on your page",
+      "peopleInPeriod_one": "person in this period",
+      "peopleInPeriod_other": "people in this period",
+      "cameFrom": "Where they came from",
+      "noneYet": "Nobody did this in this period yet.",
+      "whichPages": "Which pages",
+      "where": "On which page",
+      "renamed": "Name saved",
+      "renameTitle": "Rename goal",
+      "saveName": "Save name",
+      "searchLabel": "Search pages and actions",
+      "searchPlaceholder": "Search a page or an action…",
+      "group": {
+        "yours": "Your goals",
+        "ready": "Ready-made",
+        "pages": "A page on your website",
+        "pageGroup": "A group of pages",
+        "links": "A link people clicked",
+        "events": "Something else people did"
+      },
+      "noPages": "No visited pages in this period yet.",
+      "pageGroupHint": "Every page whose address starts like this — for example all your blog posts.",
+      "pageGroupLabel": "Start of the page address",
+      "use": "Use this",
+      "previewCount_one": "{{formatted}} person visited such a page in this period",
+      "previewCount_other": "{{formatted}} people visited such a page in this period",
+      "previewLoading": "Counting…",
+      "searchEmpty": "Nothing matches “{{q}}”. Try part of the page address, like “kontakt”.",
+      "added": "Added",
+      "peopleShort_one": "{{formatted}} person",
+      "peopleShort_other": "{{formatted}} people",
+      "preset": {
+        "directions": "Asked for directions",
+        "whatsapp": "Opened WhatsApp",
+        "social": "Went to your social media",
+        "download": "Downloaded a file"
+      },
+      "presetHint": {
+        "directions": "Tapped a Google Maps or Apple Maps link",
+        "whatsapp": "Tapped a WhatsApp link",
+        "social": "Instagram, Facebook, YouTube, LinkedIn, TikTok…",
+        "download": "A price list, a PDF, a catalogue…"
+      },
+      "summary": {
+        "pageGroup": "Visited a page under {{path}}",
+        "page": "Visited {{path}}",
+        "link": "Clicked a link to {{host}}",
+        "home": "Visited the home page"
+      },
+      "removedSteps": "Also taken out of: {{lists}}"
+    },
+    "paths": {
+      "title": "Steps to your goal",
+      "subtitle": "Where people stop on the way",
+      "add": "Add steps",
+      "removed": "Removed: {{label}}",
+      "loadFailed": "Your steps didn't load.",
+      "emptyTitle": "See where people give up",
+      "emptyBody": "List the steps on the way — for example home page, prices, contact page — and see how many people get from one to the next.",
+      "edit": "Change steps",
+      "nobody": "Nobody did the first step in this period. Try a longer period or a different first step.",
+      "wentOn": "{{pct}}% went on",
+      "summary": "{{done}} of {{start}} people did every step ({{pct}}%).",
+      "saved": "Steps saved",
+      "pickTitle": "Add a step",
+      "newTitle": "Steps to your goal",
+      "editTitle": "Change steps",
+      "pickDescription": "What do people do next on the way?",
+      "editDescription": "People may visit other pages in between. A step counts when it happens within a day.",
+      "needTwo": "Add at least 2 steps",
+      "count": "{{n}} of {{max}} steps",
+      "save": "Save steps",
+      "nameLabel": "Name",
+      "namePlaceholder": "From home page to contact",
+      "up": "Move up",
+      "down": "Move down",
+      "removeStep": "Remove step {{n}}",
+      "full": "That's the most steps",
+      "addStep": "Add a step",
+      "stopped_one": "{{n}} stopped here",
+      "stopped_other": "{{n}} stopped here",
+      "example": "Example",
+      "exampleHome": "Home page",
+      "examplePrices": "Prices",
+      "exampleContact": "Contact page"
+    },
+    "filterWhatSearch": "Search, e.g. country"
   },
   "closed": {
     "metaTitle": "Area closed - Repraesent",
@@ -4585,9 +4715,7 @@
       },
       "live": "Live",
       "liveTipPause": "Switch off to pause. Nothing is deleted.",
-      "liveTipResume": "Paused. Switch on to go live again.",
-      "resumedFlash": "Live again.",
-      "pausedFlash": "Paused. Visitors no longer see it. Nothing was deleted."
+      "liveTipResume": "Paused. Switch on to go live again."
     },
     "reAppointment": {
       "actionSubtitle": "What happens when the button is clicked.",
@@ -4700,8 +4828,7 @@
         "url": "Open URL",
         "page": "Go to WP Page"
       },
-      "titleFallback": "CTA Buttons",
-      "pauseHint": "Switch off to pause. Your buttons disappear from your website until you switch back on. Nothing is deleted."
+      "titleFallback": "CTA Buttons"
     },
     "reCookie": {
       "acceptButtonColor": "Accept button color",
@@ -4838,7 +4965,6 @@
       "noticesTitle": "Vendor & media notices",
       "retry": "Retry",
       "titleFallback": "GDPR Cookie Banner",
-      "pauseHint": "Switch off to pause. The cookie banner and tracking tags stop on your website until you switch back on. Nothing is deleted.",
       "tagsOnSiteTitle": "Tags on your website",
       "tagsOnSiteDesc": "The banner lists these under their group. Add or change them in Website settings.",
       "editTags": "Edit tags",
@@ -5018,7 +5144,6 @@
       },
       "titleFallback": "SEO Optimization",
       "pauseHint": "Switch off to pause. Your sitemap, search tags and analytics script stop on your website until you switch back on. Nothing is deleted.",
-      "pauseHintTitles": "Switch off to pause. Your page titles, descriptions and social previews stop on your website until you switch back on. The sitemap and search engine codes in Website settings keep working. Nothing is deleted.",
       "sitemapNoteCrawl": "The sitemap regenerates automatically when you publish, update, or trash a page. Search engines pick it up on their own crawl schedule. To get a specific page looked at sooner, use URL Inspection in Google Search Console and request indexing.",
       "statPagesInSitemap": "Pages in sitemap"
     },
@@ -5099,8 +5224,7 @@
         "size": "Star icon size in px (12–128).",
         "link": "Set to \"yes\" to wrap the widget in a link to the Google listing."
       },
-      "titleFallback": "Google Reviews",
-      "pauseHint": "Switch off to pause. The star rating disappears from your website until you switch back on. Nothing is deleted."
+      "titleFallback": "Google Reviews"
     },
     "signIn": "Login to Website",
     "signInError": "Couldn't start site admin login. Check your access to this site.",
@@ -5612,8 +5736,7 @@
       "newestWinsHint": "When several banners are live in the same position, the newest one shows and the rest stay hidden.",
       "placementDropped": "Shortcode-only placement was not kept — this site's re:banner plugin needs updating to 1.4.0 or later. Until then the banner is still pinned at the top of the page.",
       "renameBanner": "Rename banner",
-      "alignTextHint": "Centres the words in the page column. Automatic leaves your theme's alignment alone.",
-      "pauseHint": "Switch off to pause every banner at once. Visitors see none until you switch back on. Nothing is deleted."
+      "alignTextHint": "Centres the words in the page column. Automatic leaves your theme's alignment alone."
     },
     "subtitlePlain": "Your website and everything connected to it.",
     "noSiteBodyPlain": "Your website isn't connected here yet.",
@@ -5624,6 +5747,7 @@
         "addFirst": "Add this language first.",
         "unknownLanguage": "That language can't be translated yet.",
         "nothingChanged": "Nothing has changed since the last translation.",
+        "updateForScan": "Update re:translate on your website to check it for changes.",
         "noPages": "There are no pages to translate.",
         "sentenceGone": "This sentence is no longer on the page. Open the page again to see its current text.",
         "noSite": "No website is connected to this workspace.",
@@ -5640,7 +5764,9 @@
         "de-DE": "German (Germany)",
         "de-AT": "German (Austria)",
         "it-IT": "Italian",
-        "nl-NL": "Dutch",
+        "nl-NL": "Dutch (Netherlands)",
+        "nl-BE": "Dutch (Belgium)",
+        "cs-CZ": "Czech",
         "ar-GULF": "Arabic (Gulf / Middle East)",
         "hy-AM": "Armenian (Eastern)",
         "ru-RU": "Russian"
@@ -5712,9 +5838,9 @@
       "searchNoneFlagged": "None of the sentences worth a look contain “{{query}}”. Show all to search the whole page.",
       "brief": "What the translator understood about this page",
       "emptyTranslation": "Write a translation, or cancel.",
-      "keepMarkers": "Keep every 〔 〕 marker exactly once — they hold the links and bold words in place.",
+      "formattingLost": "The links in this sentence could not be kept. Cancel and try again.",
       "sentenceSaved": "Saved. This wording is used from now on.",
-      "markersHint": "Words between 〔1〕 and 〔/1〕 are a link or bold. Move the markers with the words; don't delete them.",
+      "formattingHint": "Underlined words are a link or bold, and a dot is a line break or icon. Just change the words; they stay in place.",
       "saveWording": "Save wording",
       "cancel": "Cancel",
       "noTranslation": "Not translated yet",
@@ -5723,7 +5849,6 @@
       "editWording": "Edit wording",
       "whyWording": "Why this wording?",
       "saved": "Saved.",
-      "pauseHint": "Every visitor sees the original pages until you turn this on again. Nothing is deleted.",
       "title": "Translation",
       "back": "Back to website",
       "subtitle": "Your website in more languages",
@@ -5863,6 +5988,12 @@
         "estimate_other": "{{count}} pages · about {{minutes}} min",
         "menuChanged": "Your menu or footer changed",
         "newOrChanged": "New or edited since last time",
+        "scan": "Check for changes",
+        "scanning": "Checking {{done}} of {{total}} pages…",
+        "scanHint": "Reads your translated pages again and finds text that has no translation yet, also edits re:translate did not notice.",
+        "scanFound": "New text on {{count}} pages. Translate them with the button next to each language.",
+        "scanNone": "No new text found. Your translated pages are up to date.",
+        "scanFailed": "{{count}} pages could not be read. Try again later.",
         "state": {
           "live": "Live",
           "waiting": "Waiting for you",
@@ -5919,9 +6050,7 @@
         "publishAllWorking": "Making pages live…",
         "publishedAll": "Every waiting page is live now.",
         "publishedSome": "The other pages are live. Some could not be changed: open them under Waiting for you to see why."
-      },
-      "resumed": "Translations are live again.",
-      "paused": "Translations paused. Visitors see the original pages."
+      }
     },
     "websiteSettings": {
       "metaTitle": "Website settings",
@@ -5943,7 +6072,6 @@
       "consentRegionDesc": "Visitors in Europe see the banner. Everyone else gets the tags right away.",
       "consentOff": "No, load tags right away",
       "consentOffDesc": "No cookie banner. Every tag loads for every visitor.",
-      "cookiePaused": "The cookie banner service is paused, so none of these tags load right now. Switch it back on on the cookie banner page.",
       "consentOffNote": "In the EU, tags that set cookies (Google Analytics, Google Ads, Meta Pixel) usually need a visitor's consent. Choose this only if your privacy setup covers it.",
       "consentRegionNote": "We check the visitor's IP address against a country list kept on your website's server, so nothing is sent to anyone else. If it's in Europe, or we can't tell, the banner shows. If your business is in the EU, the rules may cover all your visitors; then keep the banner for everyone.",
       "bannerLookPrefix": "To change the banner's look and wording, open",
@@ -6005,7 +6133,6 @@
       "comingSoon": "Visitors see your coming-soon page right now, so the picture shows that page."
     },
     "websiteCode": {
-      "paused": "The cookie banner service is paused, so none of this code loads right now. Switch it back on on the cookie banner page.",
       "title": "Code on your website",
       "subtitleAsk": "Paste the code a tool gives you and choose where it goes. Code that sets cookies waits until the visitor agrees.",
       "subtitleOff": "Paste the code a tool gives you and choose where it goes. There's no cookie banner, so it loads for every visitor.",
@@ -6146,7 +6273,6 @@
       "panelRadius": "Menu",
       "panelWidth": "Menu width",
       "panelWidthHint": "On phones the menu always fits the screen.",
-      "pauseHint": "Switch off to pause. The accessibility button, the skip link and the focus outline leave your website until you switch back on. Nothing is deleted.",
       "placeDesc": "Where the button sits. Visitors can still move it to the other side for themselves.",
       "placeTitle": "Place",
       "previewClosed": "Button only",
@@ -6675,7 +6801,10 @@
       "product": "Product",
       "dataHint": "Where the answer is saved, and its internal name. Both are set for you.",
       "optionReorder": "Move option",
-      "optionRemove": "Remove option"
+      "optionRemove": "Remove option",
+      "phoneCountry": "Start on country",
+      "phoneCountryAuto": "Automatic (visitor's own country)",
+      "phoneCountryHint": "Automatic picks the visitor's own country from their device, otherwise the form's language. Visitors can always change it."
     },
     "design": {
       "title": "Design",

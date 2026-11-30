@@ -45,7 +45,9 @@
     "you": "Sie",
     "copyFailed": "Kopieren nicht möglich — markiere den Text und kopiere ihn manuell.",
     "retry": "Erneut versuchen",
-    "saved": "Gespeichert"
+    "saved": "Gespeichert",
+    "choose": "Auswählen …",
+    "noMatches": "Nichts gefunden."
   },
   "nav": {
     "home": "Startseite",
@@ -3098,7 +3100,8 @@
       "utmContent": "UTM-Inhalt",
       "utmMedium": "UTM-Medium",
       "utmSource": "UTM-Quelle",
-      "utmTerm": "UTM-Begriff"
+      "utmTerm": "UTM-Begriff",
+      "adClick": "Anzeige"
     },
     "goal": {
       "download": "Datei heruntergeladen",
@@ -3136,7 +3139,8 @@
       "regions": "Regionen",
       "sources": "Quellen",
       "topPages": "Meistbesucht",
-      "utm": "Kampagnen-Links (UTM)"
+      "utm": "Kampagnen-Links (UTM)",
+      "ads": "Anzeigen"
     },
     "utm": {
       "campaign": "Kampagne",
@@ -3145,7 +3149,133 @@
       "source": "Quelle",
       "term": "Begriff"
     },
-    "comparedYear": "gleiche Tage im Vorjahr"
+    "comparedYear": "gleiche Tage im Vorjahr",
+    "ads": {
+      "google": "Deine Google-Anzeige",
+      "meta": "Deine Facebook-/Instagram-Anzeige",
+      "microsoft": "Deine Microsoft-(Bing-)Anzeige"
+    },
+    "everythingTitle": "Alles, was Leute auf deiner Website gemacht haben",
+    "read": {
+      "title": "Wie deine Seiten gelesen werden",
+      "hint": "Zeit pro Person und wie weit nach unten sie gekommen sind",
+      "time": "Verweildauer",
+      "depth": "Gelesen",
+      "empty": "In diesem Zeitraum noch keine Lesedaten. Sie erscheinen, sobald Leute deine Seiten besuchen."
+    },
+    "goals": {
+      "title": "Deine Ziele",
+      "subtitle": "Was Leute auf deiner Website tun sollen",
+      "add": "Ziel hinzufügen",
+      "notReady": "Ziele werden für dein Konto gerade eingerichtet. Schau etwas später wieder vorbei.",
+      "loadFailed": "Deine Ziele wurden nicht geladen.",
+      "emptyTitle": "Was sollen Leute auf deiner Website tun?",
+      "emptyBody": "Einmal auswählen – dann siehst du hier, wie viele Leute es getan haben: diesen Monat, letzten Monat, jederzeit.",
+      "addOther": "Etwas anderes …",
+      "added_toast": "Ziel hinzugefügt: {{label}}",
+      "removed": "Ziel entfernt: {{label}}",
+      "undo": "Rückgängig",
+      "people_one": "Person",
+      "people_other": "Personen",
+      "share": "{{pct}} % aller Besucher",
+      "more": "Mehr zu {{label}}",
+      "rename": "Umbenennen",
+      "remove": "Entfernen",
+      "same": "gleich wie vorher",
+      "more_than": "{{n}} mehr als vorher",
+      "fewer_than": "{{n}} weniger als vorher",
+      "nameTitle": "Ziel benennen",
+      "addDescription": "Wähle, was für dich zählt. Die Zahlen daneben sind Personen im angezeigten Zeitraum.",
+      "back": "Zurück",
+      "saving": "Wird gespeichert …",
+      "save": "Ziel speichern",
+      "nameLabel": "Name auf deiner Seite",
+      "peopleInPeriod_one": "Person in diesem Zeitraum",
+      "peopleInPeriod_other": "Personen in diesem Zeitraum",
+      "cameFrom": "Woher sie kamen",
+      "noneYet": "In diesem Zeitraum hat das noch niemand getan.",
+      "whichPages": "Welche Seiten",
+      "where": "Auf welcher Seite",
+      "renamed": "Name gespeichert",
+      "renameTitle": "Ziel umbenennen",
+      "saveName": "Name speichern",
+      "searchLabel": "Seiten und Aktionen suchen",
+      "searchPlaceholder": "Seite oder Aktion suchen …",
+      "group": {
+        "yours": "Deine Ziele",
+        "ready": "Fertige Ziele",
+        "pages": "Eine Seite deiner Website",
+        "pageGroup": "Eine Gruppe von Seiten",
+        "links": "Ein angeklickter Link",
+        "events": "Etwas anderes, das Leute getan haben"
+      },
+      "noPages": "In diesem Zeitraum wurden noch keine Seiten besucht.",
+      "pageGroupHint": "Jede Seite, deren Adresse so beginnt – zum Beispiel alle Blogbeiträge.",
+      "pageGroupLabel": "Anfang der Seitenadresse",
+      "use": "Übernehmen",
+      "previewCount_one": "{{formatted}} Person hat in diesem Zeitraum so eine Seite besucht",
+      "previewCount_other": "{{formatted}} Personen haben in diesem Zeitraum so eine Seite besucht",
+      "previewLoading": "Wird gezählt …",
+      "searchEmpty": "Nichts passt zu „{{q}}“. Versuch einen Teil der Seitenadresse, z. B. „kontakt“.",
+      "added": "Hinzugefügt",
+      "peopleShort_one": "{{formatted}} Person",
+      "peopleShort_other": "{{formatted}} Personen",
+      "preset": {
+        "directions": "Route angefragt",
+        "whatsapp": "WhatsApp geöffnet",
+        "social": "Social Media besucht",
+        "download": "Datei heruntergeladen"
+      },
+      "presetHint": {
+        "directions": "Auf einen Google-Maps- oder Apple-Karten-Link getippt",
+        "whatsapp": "Auf einen WhatsApp-Link getippt",
+        "social": "Instagram, Facebook, YouTube, LinkedIn, TikTok …",
+        "download": "Eine Preisliste, ein PDF, ein Katalog …"
+      },
+      "summary": {
+        "pageGroup": "Eine Seite unter {{path}} besucht",
+        "page": "{{path}} besucht",
+        "link": "Link zu {{host}} angeklickt",
+        "home": "Startseite besucht"
+      },
+      "removedSteps": "Auch entfernt aus: {{lists}}"
+    },
+    "paths": {
+      "title": "Schritte zu deinem Ziel",
+      "subtitle": "Wo Leute unterwegs aufhören",
+      "add": "Schritte anlegen",
+      "removed": "Entfernt: {{label}}",
+      "loadFailed": "Deine Schritte wurden nicht geladen.",
+      "emptyTitle": "Sieh, wo Leute aufgeben",
+      "emptyBody": "Leg die Schritte auf dem Weg fest – zum Beispiel Startseite, Preise, Kontaktseite – und sieh, wie viele Leute von einem zum nächsten kommen.",
+      "edit": "Schritte ändern",
+      "nobody": "In diesem Zeitraum hat niemand den ersten Schritt gemacht. Wähl einen längeren Zeitraum oder einen anderen ersten Schritt.",
+      "wentOn": "{{pct}} % gingen weiter",
+      "summary": "{{done}} von {{start}} Personen haben jeden Schritt gemacht ({{pct}} %).",
+      "saved": "Schritte gespeichert",
+      "pickTitle": "Schritt hinzufügen",
+      "newTitle": "Schritte zu deinem Ziel",
+      "editTitle": "Schritte ändern",
+      "pickDescription": "Was tun Leute als Nächstes auf dem Weg?",
+      "editDescription": "Dazwischen dürfen Leute andere Seiten besuchen. Ein Schritt zählt, wenn er innerhalb eines Tages passiert.",
+      "needTwo": "Mindestens 2 Schritte anlegen",
+      "count": "{{n}} von {{max}} Schritten",
+      "save": "Schritte speichern",
+      "nameLabel": "Name",
+      "namePlaceholder": "Von der Startseite zum Kontakt",
+      "up": "Nach oben",
+      "down": "Nach unten",
+      "removeStep": "Schritt {{n}} entfernen",
+      "full": "Mehr Schritte gehen nicht",
+      "addStep": "Schritt hinzufügen",
+      "stopped_one": "{{n}} Person hat hier aufgehört",
+      "stopped_other": "{{n}} haben hier aufgehört",
+      "example": "Beispiel",
+      "exampleHome": "Startseite",
+      "examplePrices": "Preise",
+      "exampleContact": "Kontaktseite"
+    },
+    "filterWhatSearch": "Suchen, z. B. Land"
   },
   "closed": {
     "metaTitle": "Bereich geschlossen - Repraesent",
@@ -4587,9 +4717,7 @@
       },
       "live": "Live",
       "liveTipPause": "Ausschalten, um zu pausieren. Nichts wird gelöscht.",
-      "liveTipResume": "Pausiert. Einschalten, um wieder live zu gehen.",
-      "resumedFlash": "Wieder live.",
-      "pausedFlash": "Pausiert. Besucher sehen es nicht mehr. Nichts wurde gelöscht."
+      "liveTipResume": "Pausiert. Einschalten, um wieder live zu gehen."
     },
     "reAppointment": {
       "actionSubtitle": "Was passiert, wenn auf die Schaltfläche geklickt wird.",
@@ -4702,8 +4830,7 @@
         "url": "URL öffnen",
         "page": "Zu WP-Seite"
       },
-      "titleFallback": "CTA-Buttons",
-      "pauseHint": "Ausschalten, um zu pausieren. Ihre Buttons verschwinden von Ihrer Website, bis Sie wieder einschalten. Nichts wird gelöscht."
+      "titleFallback": "CTA-Buttons"
     },
     "reCookie": {
       "acceptButtonColor": "Farbe der Akzeptieren-Schaltfläche",
@@ -4840,7 +4967,6 @@
       "noticesTitle": "Anbieter- & Medienhinweise",
       "retry": "Erneut versuchen",
       "titleFallback": "DSGVO-Cookie-Banner",
-      "pauseHint": "Ausschalten, um zu pausieren. Das Cookie-Banner und die Tracking-Tags stoppen auf Ihrer Website, bis Sie wieder einschalten. Nichts wird gelöscht.",
       "tagsOnSiteTitle": "Tags auf Ihrer Website",
       "tagsOnSiteDesc": "Das Banner führt sie unter ihrer Gruppe auf. Hinzufügen oder ändern können Sie sie in den Website-Einstellungen.",
       "editTags": "Tags bearbeiten",
@@ -5020,7 +5146,6 @@
       },
       "titleFallback": "SEO-Optimierung",
       "pauseHint": "Ausschalten, um zu pausieren. Sitemap, Such-Tags und Analytics-Skript stoppen auf Ihrer Website, bis Sie wieder einschalten. Nichts wird gelöscht.",
-      "pauseHintTitles": "Ausschalten, um zu pausieren. Seitentitel, Beschreibungen und Social-Media-Vorschauen stoppen auf Ihrer Website, bis Sie wieder einschalten. Sitemap und Suchmaschinen-Codes in den Website-Einstellungen laufen weiter. Nichts wird gelöscht.",
       "sitemapNoteCrawl": "Die Sitemap wird automatisch neu erstellt, wenn Sie eine Seite veröffentlichen, ändern oder in den Papierkorb legen. Suchmaschinen holen sie sich nach ihrem eigenen Zeitplan ab. Soll eine bestimmte Seite schneller geprüft werden, nutzen Sie die URL-Prüfung in der Google Search Console und beantragen Sie die Indexierung.",
       "statPagesInSitemap": "Seiten in der Sitemap"
     },
@@ -5101,8 +5226,7 @@
         "size": "Sterngröße in px (12–128).",
         "link": "Auf \"yes\" setzen, um das Widget mit einem Link zum Google-Eintrag zu umgeben."
       },
-      "titleFallback": "Google-Bewertungen",
-      "pauseHint": "Ausschalten, um zu pausieren. Die Sternebewertung verschwindet von Ihrer Website, bis Sie wieder einschalten. Nichts wird gelöscht."
+      "titleFallback": "Google-Bewertungen"
     },
     "signIn": "Bei Website anmelden",
     "signInError": "Die Admin-Anmeldung für die Website konnte nicht gestartet werden. Prüfen Sie Ihren Zugriff auf diese Website.",
@@ -5614,8 +5738,7 @@
       "newestWinsHint": "Sind mehrere Banner an derselben Position live, wird das neueste angezeigt und die übrigen bleiben verborgen.",
       "placementDropped": "Die Platzierung „nur per Shortcode“ wurde nicht übernommen – das re:banner-Plugin dieser Website braucht ein Update auf 1.4.0 oder neuer. Bis dahin wird das Banner weiterhin oben auf der Seite eingeblendet.",
       "renameBanner": "Banner umbenennen",
-      "alignTextHint": "Zentriert die Wörter in der Seitenspalte. Automatisch überlässt die Ausrichtung Ihrem Theme.",
-      "pauseHint": "Ausschalten, um alle Banner auf einmal zu pausieren. Besucher sehen keines, bis Sie wieder einschalten. Nichts wird gelöscht."
+      "alignTextHint": "Zentriert die Wörter in der Seitenspalte. Automatisch überlässt die Ausrichtung Ihrem Theme."
     },
     "subtitlePlain": "Deine Website und alles, was dazugehört.",
     "noSiteBodyPlain": "Deine Website ist hier noch nicht verbunden.",
@@ -5626,6 +5749,7 @@
         "addFirst": "Fügen Sie diese Sprache zuerst hinzu.",
         "unknownLanguage": "Diese Sprache kann noch nicht übersetzt werden.",
         "nothingChanged": "Seit der letzten Übersetzung hat sich nichts geändert.",
+        "updateForScan": "Aktualisieren Sie re:translate auf Ihrer Website, um sie nach Änderungen zu durchsuchen.",
         "noPages": "Es gibt keine Seiten zum Übersetzen.",
         "sentenceGone": "Dieser Satz steht nicht mehr auf der Seite. Öffnen Sie die Seite erneut, um den aktuellen Text zu sehen.",
         "noSite": "Mit diesem Arbeitsbereich ist keine Website verbunden.",
@@ -5642,7 +5766,9 @@
         "de-DE": "Deutsch (Deutschland)",
         "de-AT": "Deutsch (Österreich)",
         "it-IT": "Italienisch",
-        "nl-NL": "Niederländisch",
+        "nl-NL": "Niederländisch (Niederlande)",
+        "nl-BE": "Niederländisch (Belgien)",
+        "cs-CZ": "Tschechisch",
         "ar-GULF": "Arabisch (Golfregion / Naher Osten)",
         "hy-AM": "Armenisch (Ostarmenisch)",
         "ru-RU": "Russisch"
@@ -5714,9 +5840,9 @@
       "searchNoneFlagged": "Keiner der Sätze, die einen Blick wert sind, enthält „{{query}}“. Zeigen Sie alle an, um die ganze Seite zu durchsuchen.",
       "brief": "Was der Übersetzer über diese Seite verstanden hat",
       "emptyTranslation": "Schreiben Sie eine Übersetzung oder brechen Sie ab.",
-      "keepMarkers": "Behalten Sie jede 〔 〕-Markierung genau einmal – sie halten Links und fette Wörter an ihrem Platz.",
+      "formattingLost": "Die Links in diesem Satz konnten nicht übernommen werden. Brechen Sie ab und versuchen Sie es noch einmal.",
       "sentenceSaved": "Gespeichert. Diese Formulierung gilt ab jetzt.",
-      "markersHint": "Wörter zwischen 〔1〕 und 〔/1〕 sind ein Link oder fett. Verschieben Sie die Markierungen mit den Wörtern; löschen Sie sie nicht.",
+      "formattingHint": "Unterstrichene Wörter sind ein Link oder fett, ein Punkt ist ein Zeilenumbruch oder ein Symbol. Ändern Sie einfach die Wörter; alles bleibt an seinem Platz.",
       "saveWording": "Formulierung speichern",
       "cancel": "Abbrechen",
       "noTranslation": "Noch nicht übersetzt",
@@ -5725,7 +5851,6 @@
       "editWording": "Formulierung ändern",
       "whyWording": "Warum diese Formulierung?",
       "saved": "Gespeichert.",
-      "pauseHint": "Alle Besucher sehen die Originalseiten, bis Sie das wieder einschalten. Nichts wird gelöscht.",
       "title": "Übersetzung",
       "back": "Zurück zur Website",
       "subtitle": "Ihre Website in weiteren Sprachen",
@@ -5865,6 +5990,12 @@
         "estimate_other": "{{count}} Seiten · etwa {{minutes}} Min.",
         "menuChanged": "Ihr Menü oder Footer hat sich geändert",
         "newOrChanged": "Neu oder bearbeitet seit dem letzten Mal",
+        "scan": "Nach Änderungen suchen",
+        "scanning": "{{done}} von {{total}} Seiten geprüft …",
+        "scanHint": "Liest Ihre übersetzten Seiten neu und findet Text, der noch keine Übersetzung hat – auch Änderungen, die re:translate nicht bemerkt hat.",
+        "scanFound": "Neuer Text auf {{count}} Seiten. Übersetzen Sie ihn mit der Schaltfläche neben jeder Sprache.",
+        "scanNone": "Kein neuer Text gefunden. Ihre übersetzten Seiten sind auf dem neuesten Stand.",
+        "scanFailed": "{{count}} Seiten konnten nicht gelesen werden. Versuchen Sie es später erneut.",
         "state": {
           "live": "Online",
           "waiting": "Wartet auf Sie",
@@ -5921,9 +6052,7 @@
         "publishAllWorking": "Seiten werden freigeschaltet…",
         "publishedAll": "Alle wartenden Seiten sind jetzt sichtbar.",
         "publishedSome": "Die übrigen Seiten sind sichtbar. Einige konnten nicht geändert werden: Öffnen Sie sie unter „Wartet auf Sie“, um den Grund zu sehen."
-      },
-      "resumed": "Die Übersetzungen sind wieder live.",
-      "paused": "Übersetzungen pausiert. Besucher sehen die Originalseiten."
+      }
     },
     "websiteSettings": {
       "metaTitle": "Website-Einstellungen",
@@ -5945,7 +6074,6 @@
       "consentRegionDesc": "Besucher in Europa sehen das Banner. Alle anderen bekommen die Tags sofort.",
       "consentOff": "Nein, Tags sofort laden",
       "consentOffDesc": "Kein Cookie-Banner. Alle Tags laden für alle Besucher.",
-      "cookiePaused": "Der Cookie-Banner-Dienst ist pausiert, daher lädt gerade keiner dieser Tags. Schalten Sie ihn auf der Seite des Cookie-Banners wieder ein.",
       "consentOffNote": "In der EU brauchen Tags, die Cookies setzen (Google Analytics, Google Ads, Meta Pixel), in der Regel die Einwilligung der Besucher. Wählen Sie das nur, wenn Ihr Datenschutzkonzept das abdeckt.",
       "consentRegionNote": "Wir prüfen die IP-Adresse des Besuchers anhand einer Länderliste auf dem Server Ihrer Website, es wird also nichts an Dritte geschickt. Liegt sie in Europa oder ist es unklar, erscheint das Banner. Sitzt Ihr Unternehmen in der EU, können die Regeln für alle Besucher gelten; dann behalten Sie das Banner für alle.",
       "bannerLookPrefix": "Aussehen und Texte des Banners ändern Sie unter",
@@ -6007,7 +6135,6 @@
       "comingSoon": "Besucher sehen gerade Ihre „Bald verfügbar“-Seite, deshalb zeigt das Bild diese Seite."
     },
     "websiteCode": {
-      "paused": "Der Cookie-Banner-Dienst ist pausiert, daher lädt gerade keiner dieser Codes. Schalten Sie ihn auf der Seite des Cookie-Banners wieder ein.",
       "title": "Code auf Ihrer Website",
       "subtitleAsk": "Fügen Sie den Code ein, den ein Tool Ihnen gibt, und wählen Sie, wo er hinkommt. Code, der Cookies setzt, wartet, bis der Besucher zustimmt.",
       "subtitleOff": "Fügen Sie den Code ein, den ein Tool Ihnen gibt, und wählen Sie, wo er hinkommt. Es gibt kein Cookie-Banner, daher lädt er für alle Besucher.",
@@ -6148,7 +6275,6 @@
       "panelRadius": "Menü",
       "panelWidth": "Menübreite",
       "panelWidthHint": "Auf Handys passt das Menü immer auf den Bildschirm.",
-      "pauseHint": "Ausschalten, um zu pausieren. Die Schaltfläche für Barrierefreiheit, der Sprunglink und die Fokus-Umrandung verschwinden von Ihrer Website, bis Sie wieder einschalten. Nichts wird gelöscht.",
       "placeDesc": "Wo die Schaltfläche sitzt. Besucher können sie für sich selbst auf die andere Seite verschieben.",
       "placeTitle": "Position",
       "previewClosed": "Nur Schaltfläche",
@@ -6677,7 +6803,10 @@
       "product": "Produkt",
       "dataHint": "Wo die Antwort gespeichert wird, und ihr interner Name. Beides ist schon eingestellt.",
       "optionReorder": "Option verschieben",
-      "optionRemove": "Option entfernen"
+      "optionRemove": "Option entfernen",
+      "phoneCountry": "Land vorauswählen",
+      "phoneCountryAuto": "Automatisch (Land der Besucher)",
+      "phoneCountryHint": "Automatisch nimmt das Land, das das Gerät der Besucher angibt, sonst die Sprache des Formulars. Besucher können es jederzeit ändern."
     },
     "design": {
       "title": "Design",
