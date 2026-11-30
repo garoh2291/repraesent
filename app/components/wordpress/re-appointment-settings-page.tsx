@@ -29,8 +29,11 @@ import { ButtonList } from "~/components/wordpress/re-appointment/button-list";
 import {
   DEFAULTS,
   flash,
+  opensOurForm,
   toConfig,
 } from "~/components/wordpress/re-appointment/constants";
+import { SiteButtonsPanel } from "~/components/wordpress/re-appointment/site-buttons-panel";
+import { rulesHaveProblems } from "~/components/wordpress/re-appointment/tracking-editor";
 import { PluginSettingsLoadingPage } from "~/components/wordpress/plugin-settings-chrome";
 import { PageShell } from "~/components/wordpress/fields";
 
@@ -62,6 +65,9 @@ export function ReAppointmentSettingsPage() {
   );
   const pages = listQuery.data?.pages ?? [];
   const slots = listQuery.data?.slots ?? [];
+  const siteButtons = listQuery.data?.site_buttons ?? [];
+  const tags = listQuery.data?.tags;
+  const [view, setView] = useState<"ours" | "site">("ours");
 
   /** null = list; a number = editing that button; "new" = create. */
   const [editing, setEditing] = useState<number | "new" | null>(null);
@@ -101,8 +107,26 @@ export function ReAppointmentSettingsPage() {
 
     const onError = (err: unknown) => flash(extractErrorMessage(err), "error");
 
+    if (rulesHaveProblems(draft.tracking)) {
+      flash(
+        t(
+          "wordpress.cta.fixRules",
+          "Some events aren't filled in correctly yet. Please check the fields marked in red.",
+        ),
+        "error",
+      );
+      return;
+    }
+    // "When the form was sent" only exists for our forms; otherwise on click.
+    const config: ReAppointmentButtonConfig = opensOurForm(draft)
+      ? draft
+      : {
+          ...draft,
+          tracking: draft.tracking.map((r) => ({ ...r, fire: "click" as const })),
+        };
+
     if (editing === "new") {
-      createMutation.mutate(draft, {
+      createMutation.mutate(config, {
         onSuccess: (created) => {
           // Land on the saved button so its shortcode is there to copy — the
           // plugin redirects to the edit screen after a create for the same reason.
@@ -116,7 +140,7 @@ export function ReAppointmentSettingsPage() {
     }
 
     updateMutation.mutate(
-      { id: editing, config: draft },
+      { id: editing, config },
       {
         onSuccess: (saved) => {
           setDraft(toConfig(saved));
@@ -178,12 +202,19 @@ export function ReAppointmentSettingsPage() {
         buttonId={editing === "new" ? 0 : editing}
         pages={pages}
         slots={slots}
+        tags={tags}
         saving={saving}
         onSet={set}
         onSave={handleSave}
         onSaveWithLabelOverlay={({ sourceLabel, saveOverlay }) => {
           if (editing === null || editing === "new") return;
-          const config = { ...draft, label: sourceLabel };
+          const config = {
+            ...draft,
+            label: sourceLabel,
+            tracking: opensOurForm(draft)
+              ? draft.tracking
+              : draft.tracking.map((r) => ({ ...r, fire: "click" as const })),
+          };
           updateMutation.mutate(
             { id: editing, config },
             {
@@ -217,6 +248,16 @@ export function ReAppointmentSettingsPage() {
         onDelete={setConfirmDelete}
         onToggleStatus={handleToggleStatus}
         onCopied={() => flash(t("wordpress.reAppointment.copied", "Copied."))}
+        view={view}
+        onViewChange={setView}
+        siteButtonCount={siteButtons.length}
+        sitePanel={
+          <SiteButtonsPanel
+            pluginUuid={pluginUuid}
+            buttons={siteButtons}
+            tags={tags}
+          />
+        }
       />
 
       <AlertDialog

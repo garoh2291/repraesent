@@ -35,6 +35,7 @@ export const DEFAULTS: ReAppointmentButtonConfig = {
   placement_page_ids: [],
   placement_targets: [],
   mobile_position: "right",
+  tracking: [],
   status: "active",
 };
 
@@ -75,10 +76,82 @@ export function toConfig(
   button: ReAppointmentButton,
 ): ReAppointmentButtonConfig {
   const { id: _id, title: _title, ...config } = button;
-  return config;
+  // A site still on plugin 1.2 sends no tracking field.
+  return { ...config, tracking: config.tracking ?? [] };
 }
 
 export function flash(text: string, type: "success" | "error" = "success") {
   if (type === "error") toast.error(text);
   else toast.success(text);
+}
+
+/**
+ * Whether the button opens one of our hosted forms (…/f/<id>) in its modal.
+ * Only then can an event wait for "the form was sent": the form tells the
+ * page, and the plugin's modal passes it on.
+ */
+export function opensOurForm(config: {
+  action_type: ReAppointmentActionType;
+  url: string;
+}): boolean {
+  if (config.action_type !== "modal-iframe") return false;
+  try {
+    return /^\/f\/[A-Za-z0-9_-]+\/?$/.test(new URL(config.url).pathname);
+  } catch {
+    return false;
+  }
+}
+
+/** The form id in one of our form links, or null. */
+export function ourFormId(url: string): string | null {
+  try {
+    const m = /^\/f\/([A-Za-z0-9_-]+)\/?$/.exec(new URL(url).pathname);
+    return m ? m[1] : null;
+  } catch {
+    return null;
+  }
+}
+
+function escapeHtml(v: string): string {
+  return v
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function cssColor(v: string, fallback: string): string {
+  return /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(v) ? v : fallback;
+}
+
+/**
+ * The button as the plugin draws it (Reappt_Shortcode::button_html +
+ * inline_styles), as HTML for the page-copy preview. Only looks matter here.
+ */
+export function buttonPreviewHtml(config: ReAppointmentButtonConfig): string {
+  const n = (v: number, min: number, max: number) =>
+    Math.max(min, Math.min(max, Math.round(Number(v) || 0)));
+  const style = [
+    `background-color:${cssColor(config.bg_color, "#000000")}`,
+    `color:${cssColor(config.font_color, "#ffffff")}`,
+    `font-size:${n(config.font_size, 8, 80)}px`,
+    `border-radius:${n(config.border_radius, 0, 100)}px`,
+    `padding:${n(config.padding_y, 0, 100)}px ${n(config.padding_x, 0, 200)}px`,
+    `margin:${n(config.margin_y, -100, 100)}px ${n(config.margin_x, -200, 200)}px`,
+    `border:${n(config.border_width, 0, 20)}px solid ${cssColor(config.border_color, "#000000")}`,
+    `display:${config.full_width ? "flex" : "inline-flex"}`,
+    config.full_width ? "width:100%" : "",
+    "align-items:center",
+    "justify-content:center",
+    "gap:8px",
+    "line-height:1.2",
+    "cursor:pointer",
+    "font-family:inherit",
+  ]
+    .filter(Boolean)
+    .join(";");
+  const icon = config.icon.trim()
+    ? `<span>${escapeHtml(config.icon.trim())}</span>`
+    : "";
+  return `<button type="button" class="reappt-button" style="${escapeHtml(style)}">${icon}<span>${escapeHtml(config.label || "Button")}</span></button>`;
 }

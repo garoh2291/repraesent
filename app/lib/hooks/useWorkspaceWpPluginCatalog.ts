@@ -64,7 +64,7 @@ const SERVICE_TAB_ORDER: readonly string[] = [
   "re-cookie", // GDPR Cookie Banner
   "re-index", // SEO Optimization
   "re-banner", // re:banner
-  "re-appointment", // Calendar Appointments
+  "re-appointment", // CTA Buttons (was Calendar Appointments)
 ];
 
 export interface WebsiteService {

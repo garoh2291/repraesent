@@ -778,6 +778,19 @@ function FieldValue({
 const HIDDEN_META_KEYS = new Set(["misc"]);
 // Keys shown inline in the main section (not collapsed)
 const PROMOTED_META_KEYS = new Set(["message"]);
+
+/** CTA Buttons: shown as one "came from" line, not as raw rows. */
+const CTA_META_KEYS = new Set(["cta_button", "cta_page"]);
+
+/** A page address as a short path ("/sofas"), or as written when it isn't a URL. */
+function shortPagePath(raw: string): string {
+  try {
+    const url = new URL(raw);
+    return url.pathname.replace(/\/+$/, "") || "/";
+  } catch {
+    return raw;
+  }
+}
 // Metadata keys whose value is a ClickHouse-style timestamp; rendered with the
 // same local-date formatting we use for `lead.created_at` (e.g. "PPp").
 const DATETIME_META_KEYS = new Set(["platform_created_at"]);
@@ -846,8 +859,13 @@ export function LeadInfoSection({
       !aiClaimedKeys.has(key) &&
       !checkoutClaimedKeys.has(key) &&
       !onboardingClaimedKeys.has(key) &&
+      !CTA_META_KEYS.has(key) &&
       !FILTERED_CLAIMED_META_KEYS.has(key),
   );
+  const ctaButton =
+    typeof metadata?.cta_button === "string" ? metadata.cta_button : "";
+  const ctaPage =
+    typeof metadata?.cta_page === "string" ? metadata.cta_page : "";
 
   return (
     <div className="space-y-4">
@@ -893,6 +911,21 @@ export function LeadInfoSection({
             </p>
           ) : null}
         </div>
+      ) : null}
+
+      {ctaButton ? (
+        <p className="text-xs text-muted-foreground">
+          {ctaPage
+            ? t("leads.detail.cameFromButtonOnPage", {
+                defaultValue: "Came from the “{{button}}” button on {{page}}",
+                button: ctaButton,
+                page: shortPagePath(ctaPage),
+              })
+            : t("leads.detail.cameFromButton", {
+                defaultValue: "Came from the “{{button}}” button",
+                button: ctaButton,
+              })}
+        </p>
       ) : null}
 
       <div className="rounded-lg border border-border/50 bg-card overflow-hidden">

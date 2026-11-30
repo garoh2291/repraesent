@@ -1,6 +1,7 @@
 import {
   Accessibility,
-  CalendarCheck,
+  Tags,
+  MousePointerClick,
   Cookie,
   Languages,
   Megaphone,
@@ -25,6 +26,7 @@ export const PORTED_SETTINGS_KINDS = [
   "re-visible",
   "re-banner",
   "re-accessibility",
+  "re-tag-manager",
 ] as const;
 
 export type PortedSettingsKind = (typeof PORTED_SETTINGS_KINDS)[number];
@@ -37,8 +39,9 @@ export type PortedSettingsKind = (typeof PORTED_SETTINGS_KINDS)[number];
  */
 export const BUILT_IN_SERVICE_NAMES: Record<PortedSettingsKind, string> = {
   "re-accessibility": "Accessibility Menu",
+  "re-tag-manager": "Tag manager",
   "re-visible": "AI Analytics",
-  "re-appointment": "Calendar Appointments",
+  "re-appointment": "CTA Buttons",
   "re-cookie": "GDPR Cookie Banner",
   "re-review": "Google My Business Reviews",
   "re-index": "SEO Optimization",
@@ -78,6 +81,7 @@ export const WEBSITE_STAGING_PATH = "/website/staging";
 /** Where each service's name lives in the locale files. */
 const PLUGIN_NAME_KEYS: Partial<Record<PortedSettingsKind, string>> = {
   "re-accessibility": "wordpress.reAccessibility.titleFallback",
+  "re-tag-manager": "wordpress.reTagManager.title",
   "re-appointment": "wordpress.reAppointment.titleFallback",
   "re-cookie": "wordpress.reCookie.titleFallback",
   "re-index": "wordpress.reIndex.titleFallback",
@@ -110,12 +114,13 @@ export const PLUGIN_KIND_ICONS: Record<PortedSettingsKind, LucideIcon> = {
   "re-translate": Languages,
   "re-index": Search,
   "re-review": Star,
-  "re-appointment": CalendarCheck,
+  "re-appointment": MousePointerClick,
   "re-maintenance": Wrench,
   "re-cookie": Cookie,
   "re-visible": Radar,
   "re-banner": Megaphone,
   "re-accessibility": Accessibility,
+  "re-tag-manager": Tags,
 };
 
 export function pluginKindIcon(kind: string | undefined): LucideIcon {
