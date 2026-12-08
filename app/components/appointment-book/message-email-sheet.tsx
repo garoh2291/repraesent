@@ -363,7 +363,7 @@ function FittedEmailFrame({ title, html }: { title: string; html: string }) {
   );
 }
 
-/** Tab label: Armenian shows as "AM" and Czech as "CZ", as in the forms' language strip. */
+/** Tab label: Armenian shows as "AM", Czech as "CZ" and Spanish as "ES", as in the forms' language strip. */
 function langLabel(locale: MessageLocale): string {
   return locale === "hy" ? "AM" : locale === "cs" ? "CZ" : locale.toUpperCase();
 }

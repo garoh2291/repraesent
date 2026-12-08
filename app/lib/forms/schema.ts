@@ -7,7 +7,7 @@
  * app/lib/api/appointments.ts. If you change one side, change the other.
  */
 
-export const FORM_LOCALES = ["en", "de", "fr", "nl", "hy", "cs"] as const;
+export const FORM_LOCALES = ["en", "de", "fr", "nl", "hy", "cs", "es"] as const;
 export type FormLocale = (typeof FORM_LOCALES)[number];
 
 export const FORM_FIELD_TYPES = [
@@ -1322,6 +1322,71 @@ export const FORM_RUNTIME_CONTENT: Record<
     "error.slot_unavailable": "Tento termín byl právě obsazen. Vyberte prosím jiný.",
     "error.slot_invalid": "Vyberte prosím termín.",
     "error.service_invalid": "Tato služba už není nabízena. Vyberte prosím znovu.",
+  },
+  es: {
+    "nav.back": "Atrás",
+    "nav.next": "Siguiente",
+    "nav.stepOf": "Paso {{n}} de {{total}}",
+    "step.title.contact": "Contacto",
+    "step.title.details": "Detalles",
+    "step.title.new": "Paso {{n}}",
+    "step.title.time": "Fecha y hora",
+    "step.title.yourDetails": "Sus datos",
+    "commerce.title": "Resumen del pedido",
+    "commerce.quantity": "Cantidad",
+    "commerce.subtotal": "Subtotal",
+    "commerce.total": "Total hoy",
+    "commerce.then": "después {{amount}} {{per}}",
+    "commerce.per.day": "al día",
+    "commerce.per.week": "a la semana",
+    "commerce.per.month": "al mes",
+    "commerce.per.year": "al año",
+    "commerce.every": "cada {{n}} {{unit}}",
+    "commerce.unit.day": "días",
+    "commerce.unit.week": "semanas",
+    "commerce.unit.month": "meses",
+    "commerce.unit.year": "años",
+    "commerce.oneTime": "pago único",
+    "commerce.secure": "Pago seguro con Stripe",
+    "commerce.decrease": "Reducir cantidad",
+    "commerce.increase": "Aumentar cantidad",
+    "commerce.continue": "Continuar al pago",
+    "commerce.select": "Seleccionar",
+    "error.product_required": "Seleccione al menos un producto.",
+    "checkout.paid.title": "Pago recibido",
+    "checkout.paid.body": "Gracias. Recibirá el recibo por correo electrónico.",
+    "checkout.processing.title": "Estamos confirmando su pago",
+    "checkout.processing.body":
+      "Suele tardar solo unos segundos. Puede dejar esta página abierta.",
+    "checkout.failed.title": "El pago no se ha completado",
+    "checkout.failed.body":
+      "No se ha cobrado nada. Puede intentarlo de nuevo con otro método de pago.",
+    "checkout.failed.retry": "Intentar de nuevo",
+    "checkout.canceled": "Pago cancelado. Sus respuestas se han conservado.",
+    "checkout.canceled.dismiss": "Cerrar",
+    "error.checkout_unavailable":
+      "El pago no está disponible en este momento. Inténtelo de nuevo en unos minutos.",
+    "appointment.loading": "Cargando horarios...",
+    "appointment.empty": "No hay horarios libres este día.",
+    "appointment.unavailable": "No podemos comprobar los horarios ahora mismo. Inténtelo de nuevo en unos minutos.",
+    "appointment.chooseService": "¿Qué desea reservar?",
+    "appointment.change": "Cambiar",
+    "appointment.minutes": "{{n}} minutos",
+    "appointment.wholeDay": "Todo el día",
+    "appointment.timezone": "Zona horaria",
+    "appointment.availableTimes": "Horarios libres",
+    "appointment.pickDay": "Elija un día para ver los horarios.",
+    "appointment.nextTimes": "Próximos horarios libres",
+    "appointment.moreTimes": "Más horarios",
+    "appointment.noTimes": "No hay horarios libres por ahora.",
+    "appointment.yourTime": "Su cita",
+    "appointment.prevMonth": "Mes anterior",
+    "appointment.nextMonth": "Mes siguiente",
+    "appointment.prevDays": "Días anteriores",
+    "appointment.nextDays": "Días siguientes",
+    "error.slot_unavailable": "Este horario se acaba de ocupar. Elija otro, por favor.",
+    "error.slot_invalid": "Elija un horario, por favor.",
+    "error.service_invalid": "Este servicio ya no se ofrece. Elija de nuevo, por favor.",
   },
 };
 
