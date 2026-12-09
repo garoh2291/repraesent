@@ -63,6 +63,7 @@ const SERVICE_TAB_ORDER: readonly string[] = [
   "re-translate", // Translation
   "re-cookie", // GDPR Cookie Banner
   "re-index", // SEO Optimization
+  "re-tag-manager", // Tag manager
   "re-banner", // re:banner
   "re-appointment", // CTA Buttons (was Calendar Appointments)
 ];

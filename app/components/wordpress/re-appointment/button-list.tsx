@@ -10,7 +10,6 @@ import { cn } from "~/lib/utils";
 import { Badge } from "~/components/ui/badge";
 import { Button } from "~/components/ui/button";
 import { Switch } from "~/components/ui/switch";
-import { Tabs, TabsList, TabsTrigger } from "~/components/ui/tabs";
 import { ACTION_TYPES, ACTION_TYPE_I18N, shortcodeFor } from "./constants";
 import { PageShell, SectionCard, StatTile } from "~/components/wordpress/fields";
 
@@ -23,10 +22,6 @@ export function ButtonList({
   onDelete,
   onToggleStatus,
   onCopied,
-  view = "ours",
-  onViewChange,
-  siteButtonCount = 0,
-  sitePanel,
 }: {
   buttons: ReAppointmentButton[];
   slots: ReAppointmentSlot[];
@@ -36,15 +31,9 @@ export function ButtonList({
   onDelete: (b: ReAppointmentButton) => void;
   onToggleStatus: (b: ReAppointmentButton) => void;
   onCopied: () => void;
-  /** CTA Buttons: our own buttons, or the buttons the website already has. */
-  view?: "ours" | "site";
-  onViewChange?: (view: "ours" | "site") => void;
-  siteButtonCount?: number;
-  /** Rendered in place of our buttons when `view` is "site". */
-  sitePanel?: React.ReactNode;
 }) {
   const { t } = useTranslation();
-  const pageTitle = t("wordpress.reAppointment.titleFallback", "CTA Buttons");
+  const pageTitle = t("wordpress.reAppointment.titleFallback", "Calendar Appointments");
 
   const total = buttons.length;
   const active = buttons.filter((b) => b.status === "active").length;
@@ -72,46 +61,18 @@ export function ButtonList({
           </div>
           <p className="text-sm text-muted-foreground">
             {t(
-              "wordpress.cta.subtitle",
-              "Your buttons on your website, and the Google or Meta events they send when people use them.",
+              "wordpress.reAppointment.subtitle",
+              "Configurable CTA buttons by re:praesent — modals, shortcodes & placement",
             )}
           </p>
         </div>
         <div className="flex shrink-0 flex-wrap items-center gap-3">
-          {view === "ours" ? (
-            <Button onClick={onCreate} className="shrink-0">
-              <Plus className="h-4 w-4" />
-              {t("wordpress.reAppointment.addButton", "Add New Button")}
-            </Button>
-          ) : null}
+          <Button onClick={onCreate} className="shrink-0">
+            <Plus className="h-4 w-4" />
+            {t("wordpress.reAppointment.addButton", "Add New Button")}
+          </Button>
         </div>
       </div>
-
-      {onViewChange ? (
-        <Tabs
-          value={view}
-          onValueChange={(v) => onViewChange(v as "ours" | "site")}
-          className="app-fade-up"
-        >
-          <TabsList
-            aria-label={t("wordpress.cta.viewLabel", "Which buttons")}
-            className="h-auto w-full flex-wrap justify-start gap-1 sm:w-fit"
-          >
-            <TabsTrigger value="ours">
-              {t("wordpress.cta.tabOurs", "Your buttons")}
-              <span className="ml-1 tabular-nums text-muted-foreground">
-                {buttons.length}
-              </span>
-            </TabsTrigger>
-            <TabsTrigger value="site">
-              {t("wordpress.cta.tabSite", "Buttons on your website")}
-              <span className="ml-1 tabular-nums text-muted-foreground">
-                {siteButtonCount}
-              </span>
-            </TabsTrigger>
-          </TabsList>
-        </Tabs>
-      ) : null}
 
       {error ? (
         <div
@@ -122,10 +83,6 @@ export function ButtonList({
         </div>
       ) : null}
 
-      {view === "site" ? (
-        sitePanel
-      ) : (
-      <>
       <div className="grid grid-cols-3 gap-3 app-fade-up app-fade-up-d1 sm:gap-4">
         <StatTile
           size="lg"
@@ -329,8 +286,6 @@ export function ButtonList({
           </div>
         )}
       </SectionCard>
-      </>
-      )}
     </PageShell>
   );
 }

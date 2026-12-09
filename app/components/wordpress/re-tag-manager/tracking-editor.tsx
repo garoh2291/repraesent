@@ -12,12 +12,9 @@ import { WEBSITE_SETTINGS_PATH } from "~/lib/utils/wordpress-plugin-kind";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
-import {
-  NativeSelect,
-  NativeSelectOption,
-} from "~/components/ui/native-select";
+import { SearchSelect } from "~/components/notebook/search-select";
 import { Textarea } from "~/components/ui/textarea";
-import { Field, FieldHint, TwoCol } from "~/components/wordpress/fields";
+import { Field, FieldHint } from "~/components/wordpress/fields";
 
 /* ── Rules (mirror Reappt_Tracking::sanitize_rule) ─────────────────────── */
 
@@ -190,19 +187,17 @@ export function TrackingEditor({
       {rules.length < MAX_RULES ? (
         // One row at any width: the select takes what the button leaves, so it
         // fits a narrow side panel (Tag manager) as well as a wide editor.
-        <div className="flex items-center gap-2 [&>[data-slot=native-select-wrapper]]:min-w-0 [&>[data-slot=native-select-wrapper]]:flex-1">
-          <NativeSelect
-            aria-label={t("wordpress.cta.addWhat", "What to add")}
-            className="w-full truncate"
+        <div className="flex items-start gap-2">
+          <SearchSelect
+            ariaLabel={t("wordpress.cta.addWhat", "What to add")}
+            className="min-w-0 flex-1"
             value={adding}
-            onChange={(e) => setAdding(e.target.value as CtaTrackingType)}
-          >
-            {TRACKING_TYPES.map((type) => (
-              <NativeSelectOption key={type} value={type}>
-                {t(TYPE_LABEL_KEYS[type][0], TYPE_LABEL_KEYS[type][1])}
-              </NativeSelectOption>
-            ))}
-          </NativeSelect>
+            options={TRACKING_TYPES.map((type) => ({
+              value: type,
+              label: t(TYPE_LABEL_KEYS[type][0], TYPE_LABEL_KEYS[type][1]),
+            }))}
+            onChange={(v) => setAdding(v as CtaTrackingType)}
+          />
           <Button type="button" variant="outline" className="shrink-0" onClick={add}>
             <Plus className="h-4 w-4" />
             {t("wordpress.cta.add", "Add")}
@@ -343,32 +338,25 @@ function RuleCard({
 
       {rule.type === "meta" ? (
         <Field>
-          <Label htmlFor={`${id}-meta`}>
-            {t("wordpress.cta.metaEvent", "Event")}
-          </Label>
-          <NativeSelect
-            id={`${id}-meta`}
-            className="w-full max-w-full"
+          <Label>{t("wordpress.cta.metaEvent", "Event")}</Label>
+          <SearchSelect
+            ariaLabel={t("wordpress.cta.metaEvent", "Event")}
+            className="w-full"
             value={metaOther ? "__other" : rule.event ?? "Lead"}
-            onChange={(e) => {
-              if (e.target.value === "__other") {
+            options={[
+              ...META_EVENTS.map((ev) => ({ value: ev, label: ev })),
+              { value: "__other", label: t("wordpress.cta.metaOther", "Another name…") },
+            ]}
+            onChange={(v) => {
+              if (v === "__other") {
                 setMetaOther(true);
                 onChange({ event: "" });
               } else {
                 setMetaOther(false);
-                onChange({ event: e.target.value });
+                onChange({ event: v });
               }
             }}
-          >
-            {META_EVENTS.map((ev) => (
-              <NativeSelectOption key={ev} value={ev}>
-                {ev}
-              </NativeSelectOption>
-            ))}
-            <NativeSelectOption value="__other">
-              {t("wordpress.cta.metaOther", "Another name…")}
-            </NativeSelectOption>
-          </NativeSelect>
+          />
           {metaOther ? (
             <Input
               aria-label={t("wordpress.cta.eventName", "Event name")}
@@ -435,24 +423,17 @@ function RuleCard({
               there is nothing to choose. */}
           {tags?.consent_mode !== "off" ? (
           <Field>
-            <Label htmlFor={`${id}-category`}>
-              {t("wordpress.cta.consentCategory", "Runs only if the visitor allowed")}
-            </Label>
-            <NativeSelect
-              id={`${id}-category`}
-              className="w-full max-w-full"
+            <Label>{t("wordpress.cta.consentCategory", "Runs only if the visitor allowed")}</Label>
+            <SearchSelect
+              ariaLabel={t("wordpress.cta.consentCategory", "Runs only if the visitor allowed")}
+              className="w-full"
               value={rule.category ?? "marketing"}
-              onChange={(e) =>
-                onChange({ category: e.target.value as "analytics" | "marketing" })
-              }
-            >
-              <NativeSelectOption value="marketing">
-                {t("wordpress.cta.categoryMarketing", "Marketing cookies")}
-              </NativeSelectOption>
-              <NativeSelectOption value="analytics">
-                {t("wordpress.cta.categoryAnalytics", "Analytics cookies")}
-              </NativeSelectOption>
-            </NativeSelect>
+              options={[
+                { value: "marketing", label: t("wordpress.cta.categoryMarketing", "Marketing cookies") },
+                { value: "analytics", label: t("wordpress.cta.categoryAnalytics", "Analytics cookies") },
+              ]}
+              onChange={(v) => onChange({ category: v as "analytics" | "marketing" })}
+            />
             {tags?.consent_mode === "region" ? (
               <FieldHint>
                 {t(
@@ -466,68 +447,19 @@ function RuleCard({
         </>
       ) : null}
 
-      {rule.type !== "gtm" && rule.type !== "custom" ? (
-        <TwoCol>
-          <Field>
-            <Label htmlFor={`${id}-value`}>
-              {t("wordpress.cta.value", "Value (optional)")}
-            </Label>
-            <Input
-              id={`${id}-value`}
-              type="number"
-              min={0}
-              step="0.01"
-              inputMode="decimal"
-              value={rule.value ?? ""}
-              placeholder="0"
-              onChange={(e) => {
-                const raw = e.target.value;
-                const n = Number(raw);
-                onChange({
-                  value: raw === "" || !Number.isFinite(n) || n < 0 ? undefined : n,
-                  currency: rule.currency ?? "EUR",
-                });
-              }}
-            />
-          </Field>
-          <Field>
-            <Label htmlFor={`${id}-currency`}>
-              {t("wordpress.cta.currency", "Currency")}
-            </Label>
-            <NativeSelect
-              id={`${id}-currency`}
-              className="w-full max-w-full"
-              value={rule.currency ?? "EUR"}
-              onChange={(e) => onChange({ currency: e.target.value })}
-            >
-              {["EUR", "CHF", "GBP", "USD"].map((c) => (
-                <NativeSelectOption key={c} value={c}>
-                  {c}
-                </NativeSelectOption>
-              ))}
-            </NativeSelect>
-          </Field>
-        </TwoCol>
-      ) : null}
-
       {canFireOnSubmit ? (
         <Field>
-          <Label htmlFor={`${id}-fire`}>
-            {t("wordpress.cta.fireWhen", "Send it when")}
-          </Label>
-          <NativeSelect
-            id={`${id}-fire`}
-            className="w-full max-w-full"
+          <Label>{t("wordpress.cta.fireWhen", "Send it when")}</Label>
+          <SearchSelect
+            ariaLabel={t("wordpress.cta.fireWhen", "Send it when")}
+            className="w-full"
             value={rule.fire}
-            onChange={(e) => onChange({ fire: e.target.value as CtaTrackingFire })}
-          >
-            <NativeSelectOption value="submit">
-              {t("wordpress.cta.fireSubmit", "the form was sent (a real inquiry)")}
-            </NativeSelectOption>
-            <NativeSelectOption value="click">
-              {t("wordpress.cta.fireClick", "the button is clicked")}
-            </NativeSelectOption>
-          </NativeSelect>
+            options={[
+              { value: "submit", label: t("wordpress.cta.fireSubmit", "the form was sent (a real inquiry)") },
+              { value: "click", label: t("wordpress.cta.fireClick", "the button is clicked") },
+            ]}
+            onChange={(v) => onChange({ fire: v as CtaTrackingFire })}
+          />
         </Field>
       ) : null}
     </div>

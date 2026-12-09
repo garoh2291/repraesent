@@ -1,8 +1,6 @@
 import { apiClient } from "./axios-instance";
 import type {
   TmPage,
-  CtaSiteButton,
-  CtaSiteTags,
   ReAppointmentButton,
   ReAppointmentButtonConfig,
   ReAppointmentPage,
@@ -422,84 +420,6 @@ export interface ReAppointmentButtonsResponse {
   pages: ReAppointmentPage[];
   /** Theme slots a button can be auto-placed into. */
   slots: ReAppointmentSlot[];
-  /** The site's own buttons (scanned or picked), with their events. */
-  site_buttons?: CtaSiteButton[];
-  /** Which tags re:cookie loads, for "not on this site yet" warnings. */
-  tags?: CtaSiteTags;
-}
-
-/** A copy of one page of the site, for the CTA Buttons preview. */
-export interface CtaPreviewPage {
-  /** The page's real address (after redirects). */
-  url: string;
-  /** The page with scripts removed and a <base> to itself. */
-  html: string;
-  /** Same-site paths linked from it, for the page picker. */
-  links: string[];
-  title: string;
-}
-
-export async function getWorkspaceCtaPreviewPage(
-  pluginUuid: string,
-  path: string,
-): Promise<CtaPreviewPage> {
-  const res = await apiClient.get<CtaPreviewPage>(
-    `/wordpress/site/plugins/${pluginUuid}/preview-page`,
-    { params: { path }, timeout: 60_000 },
-  );
-  return res.data;
-}
-
-/** One page as the API's site scan read it (CTA Buttons). */
-export interface CtaScannedPage {
-  /** Page path without its language prefix. */
-  url: string;
-  notFound: boolean;
-  /** Language prefix of a translated page ("en-us"), "" on the source. */
-  lang: string;
-  buttons: {
-    sel: string;
-    label: string;
-    href: string;
-    kind: CtaSiteButton["kind"];
-  }[];
-  links: string[];
-}
-
-/**
- * Look through the site for its own buttons. The API downloads the pages
- * itself (no frame, no live-preview connection needed); nothing is saved.
- * Up to ~45 s on a slow site, hence the longer timeout.
- */
-export async function scanWorkspaceCtaSite(
-  pluginUuid: string,
-  signal?: AbortSignal,
-): Promise<{ pages: CtaScannedPage[]; failed: string[]; via: "direct" | "firecrawl" }> {
-  const res = await apiClient.post<{
-    pages: CtaScannedPage[];
-    failed: string[];
-    via: "direct" | "firecrawl";
-  }>(
-    `/wordpress/site/plugins/${pluginUuid}/site-buttons/scan`,
-    {},
-    { timeout: 90_000, signal },
-  );
-  return res.data;
-}
-
-/**
- * Replace the site's own buttons and their events. 400 `plugin_outdated` when
- * the site still runs CTA Buttons (re:appointment) older than 1.3.
- */
-export async function saveWorkspaceCtaSiteButtons(
-  pluginUuid: string,
-  buttons: CtaSiteButton[],
-): Promise<{ site_buttons: CtaSiteButton[] }> {
-  const res = await apiClient.put<{ site_buttons: CtaSiteButton[] }>(
-    `/wordpress/site/plugins/${pluginUuid}/site-buttons`,
-    { buttons },
-  );
-  return res.data;
 }
 
 /**
@@ -653,7 +573,8 @@ export async function deleteWorkspaceReBanner(
   return res.data;
 }
 
-/* ── Tag manager ──────────────────────────────────────────────────────── */
+/* ── Tag manager (inside CTA Buttons) ─────────────────────────────────── */
+
 
 export async function getTagPickerUrl(
   pluginUuid: string,

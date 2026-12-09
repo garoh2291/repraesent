@@ -5,12 +5,11 @@ import {
   createWorkspaceReAppointmentButton,
   deleteWorkspaceReAppointmentButton,
   getWorkspaceReAppointmentButtons,
-  saveWorkspaceCtaSiteButtons,
+  getWorkspaceReAppointmentPickerUrl,
   updateWorkspaceReAppointmentButton,
   type ReAppointmentButtonsResponse,
 } from "~/lib/api/wordpress-hub";
 import type {
-  CtaSiteButton,
   ReAppointmentButtonConfig,
   ReAppointmentStatus,
 } from "~/lib/wordpress/plugin-settings-types";
@@ -140,20 +139,30 @@ export function useDeleteReAppointmentButton(pluginUuid: string | undefined) {
 }
 
 /**
- * Save the site's own buttons (CTA Buttons) and their events. The whole list
- * is replaced, so the cache is patched with what the server read back — the
- * plugin drops anything it can't use, and that is what the list must show.
+ * A short-lived signed URL for the live placement picker iframe. Runs only in
+ * the browser (needs `window.location.origin`) and only while the caller wants
+ * it (the Placement tab is open). Never retries: a site that hasn't connected
+ * SSO answers `sso_required`, and the UI falls back to the manual picker rather
+ * than spinning. The URL is button-scoped so the picker can preview the button.
  */
-export function useSaveCtaSiteButtons(pluginUuid: string | undefined) {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: (buttons: CtaSiteButton[]) =>
-      saveWorkspaceCtaSiteButtons(requirePluginUuid(pluginUuid), buttons),
-    onSuccess: (result) => {
-      queryClient.setQueryData<ReAppointmentButtonsResponse>(
-        RE_APPOINTMENT_KEY,
-        (prev) => (prev ? { ...prev, site_buttons: result.site_buttons } : prev),
-      );
-    },
+export function useReAppointmentPickerUrl(
+  pluginUuid: string | undefined,
+  buttonId: number,
+  enabled: boolean,
+) {
+  return useQuery({
+    queryKey: ["workspace-wp-re-appointment-picker-url", buttonId],
+    queryFn: () =>
+      getWorkspaceReAppointmentPickerUrl(
+        pluginUuid as string,
+        window.location.origin,
+        buttonId,
+      ),
+    enabled: enabled && !!pluginUuid && typeof window !== "undefined",
+    // The signed URL lives 15 minutes; refresh well before it expires.
+    staleTime: 10 * 60 * 1000,
+    gcTime: 10 * 60 * 1000,
+    retry: false,
+    refetchOnWindowFocus: false,
   });
 }

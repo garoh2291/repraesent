@@ -9,6 +9,27 @@ import { Button } from "~/components/ui/button";
 /** How long the live site has to say hello before we show the page copy. */
 const LIVE_READY_TIMEOUT_MS = 8000;
 
+/**
+ * The picker says hello at DOMContentLoaded, before the frame's load event.
+ * A frame that finished loading and stayed silent this long was refused
+ * (the site's frame-ancestors doesn't list this app): show the copy now,
+ * not after the full timeout.
+ */
+const SILENT_AFTER_LOAD_MS = 700;
+
+/**
+ * Sites that refused the live frame in this tab: their next pages open as a
+ * copy straight away instead of trying (and failing) again each time.
+ */
+const refusedLive = new Set<string>();
+
+/**
+ * "Computer" shows the site as a laptop visitor sees it: at this width,
+ * shrunk to fit the card. Narrower, most themes switch to their phone menu,
+ * and the owner would pick a button visitors on a computer never see.
+ */
+const DESKTOP_WIDTH = 1280;
+
 export type FramePick = {
   sel: string;
   matches: number;
@@ -69,7 +90,8 @@ export function SiteFrame({
   onPick: (pick: FramePick) => void;
   onCopyChange?: (copy: boolean) => void;
   mode: "pick" | "browse";
-  view: "desktop" | "phone";
+  /** desktop = 1280 px shrunk to fit, phone = 390 px, fit = the frame's own width (on phones). */
+  view: "desktop" | "phone" | "fit";
   tags: FrameTag[];
   picked: string | null;
   selected: string | null;
@@ -86,13 +108,41 @@ export function SiteFrame({
 }) {
   const { t } = useTranslation();
   const origin = typeof window !== "undefined" ? window.location.origin : "";
-  const [useCopy, setUseCopy] = useState(false);
+  const refusedKey = `${pluginUuid}|${origin}`;
+  const [useCopy, setUseCopyState] = useState(() => refusedLive.has(refusedKey));
+  const setUseCopy = useCallback(
+    (copy: boolean) => {
+      if (copy) refusedLive.add(refusedKey);
+      setUseCopyState(copy);
+    },
+    [refusedKey],
+  );
   const [ready, setReady] = useState(false);
+  const readyRef = useRef(false);
+  readyRef.current = ready;
   // Counts every "ready": a page the frame opened by itself (Browse → a link)
   // starts a fresh picker in its default mode, so it must hear mode, tags and
   // inset again even though the frame was already ready.
   const [loads, setLoads] = useState(0);
   const frameRef = useRef<HTMLIFrameElement | null>(null);
+  const boxRef = useRef<HTMLDivElement | null>(null);
+  const [box, setBox] = useState<{ w: number; h: number }>({ w: 0, h: 0 });
+  useEffect(() => {
+    const el = boxRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(([entry]) => {
+      const r = entry.contentRect;
+      setBox({ w: Math.round(r.width), h: Math.round(r.height) });
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  // Never smaller than half size: text must stay readable enough to pick.
+  const scale = view === "desktop" && box.w > 0 && box.w < DESKTOP_WIDTH ? Math.max(box.w / DESKTOP_WIDTH, 0.5) : 1;
+  const frameStyle =
+    scale < 1
+      ? { width: box.w / scale, height: box.h / scale, transform: `scale(${scale})`, transformOrigin: "0 0" }
+      : undefined;
 
   const urlQuery = useQuery({
     queryKey: ["tag-picker-url", pluginUuid, requested],
@@ -113,7 +163,7 @@ export function SiteFrame({
 
   useEffect(() => {
     if (urlQuery.isError) setUseCopy(true);
-  }, [urlQuery.isError]);
+  }, [urlQuery.isError, setUseCopy]);
   useEffect(() => {
     onCopyChange?.(useCopy);
   }, [useCopy, onCopyChange]);
@@ -133,7 +183,21 @@ export function SiteFrame({
     if (useCopy || !liveUrl || ready) return;
     const timer = setTimeout(() => setUseCopy(true), LIVE_READY_TIMEOUT_MS);
     return () => clearTimeout(timer);
-  }, [liveUrl, useCopy, ready]);
+  }, [liveUrl, useCopy, ready, setUseCopy]);
+
+  // The browser's "refused to connect" page also fires load: if the picker
+  // hasn't said ready by then (it does at DOMContentLoaded), give up early.
+  const silentTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => {
+    if (silentTimer.current) clearTimeout(silentTimer.current);
+  }, []);
+  const onLiveLoad = useCallback(() => {
+    if (readyRef.current) return;
+    if (silentTimer.current) clearTimeout(silentTimer.current);
+    silentTimer.current = setTimeout(() => {
+      if (!readyRef.current) setUseCopy(true);
+    }, SILENT_AFTER_LOAD_MS);
+  }, [setUseCopy]);
 
   const post = useCallback(
     (msg: Record<string, unknown>) => {
@@ -228,13 +292,21 @@ export function SiteFrame({
   return (
     <div className={cn("relative overflow-hidden bg-muted/40", className)}>
       <div
+        ref={boxRef}
         className={cn(
-          "mx-auto h-full overflow-hidden bg-white transition-[max-width] duration-200",
+          "relative mx-auto h-full overflow-hidden bg-white transition-[max-width] duration-200",
           view === "phone" ? "max-w-[390px] border-x" : "max-w-none",
         )}
       >
         {loading && !failed ? (
-          <div className="absolute inset-0 z-10 flex items-center justify-center gap-2 bg-background/70 text-sm text-muted-foreground">
+          <div
+            className={cn(
+              "absolute inset-0 z-10 flex items-center justify-center gap-2 text-sm text-muted-foreground",
+              // Until the site says hello, cover it fully: a refused frame shows
+              // the browser's broken-page picture underneath.
+              ready ? "bg-background/70" : "bg-background",
+            )}
+          >
             <Loader2 className="h-4 w-4 animate-spin" />
             {t("wordpress.reTagManager.loading", "Opening your website…")}
           </div>
@@ -253,16 +325,19 @@ export function SiteFrame({
             srcDoc={copyHtml}
             sandbox="allow-scripts"
             title={t("wordpress.reTagManager.frameTitle", "Your website")}
-            className="block h-full w-full border-0"
+            className={cn("block border-0", scale < 1 ? "max-w-none" : "h-full w-full")}
+            style={frameStyle}
           />
         ) : !useCopy && liveUrl ? (
           <iframe
             key={frameKey}
             ref={frameRef}
             src={liveUrl}
+            onLoad={onLiveLoad}
             sandbox="allow-scripts allow-same-origin allow-forms"
             title={t("wordpress.reTagManager.frameTitle", "Your website")}
-            className="block h-full w-full border-0"
+            className={cn("block border-0", scale < 1 ? "max-w-none" : "h-full w-full")}
+            style={frameStyle}
           />
         ) : null}
       </div>

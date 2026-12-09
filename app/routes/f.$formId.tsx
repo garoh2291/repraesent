@@ -170,21 +170,6 @@ export default function PublicFormRoute() {
         metaRef.current.page_url = window.location.href;
       }
     }
-    // Opened from a CTA button on the customer's site: which button, and the
-    // page it was on. That page is where the visitor really was, so it also
-    // replaces page_url (which would otherwise be this iframe's address).
-    const params = new URLSearchParams(window.location.search);
-    const cta = params.get("cta")?.trim();
-    if (cta) {
-      metaRef.current.cta_button = cta.slice(0, 200);
-      const ctaPage = params.get("cta_page")?.trim();
-      if (ctaPage) {
-        metaRef.current.cta_page = ctaPage.slice(0, 500);
-        if ("page_url" in metaRef.current) {
-          metaRef.current.page_url = ctaPage.slice(0, 500);
-        }
-      }
-    }
   }, [definition]);
 
   // Measurement pixel — only when the form's workspace turned conversions on.
@@ -277,12 +262,6 @@ export default function PublicFormRoute() {
         return;
       }
       setErrors({});
-
-      // Tell the page around us the form was really sent, so a CTA button
-      // can fire the customer's Google / Meta "sent" event (CTA Buttons).
-      if (typeof window !== "undefined" && window.parent && window.parent !== window) {
-        window.parent.postMessage({ type: "rf:submitted", id: formId }, "*");
-      }
 
       if (result.mode === "checkout") {
         if (!result.checkout_url) {

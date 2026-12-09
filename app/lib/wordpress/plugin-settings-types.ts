@@ -293,74 +293,7 @@ export type ReAppointmentButtonConfig = {
   placement_page_ids: number[];
   placement_targets: ReAppointmentTarget[];
   mobile_position: ReAppointmentMobilePosition;
-  /** The customer's own Google / Meta events on this button (plugin 1.3+). */
-  tracking: CtaTrackingRule[];
   status: ReAppointmentStatus;
-};
-
-/* ── CTA Buttons tracking (plugin 1.3.0, Reappt_Tracking) ─────────────── */
-
-export type CtaTrackingType = "google_ads" | "ga4" | "gtm" | "meta" | "custom";
-
-/** click = when clicked; submit = when the form it opens was sent. */
-export type CtaTrackingFire = "click" | "submit";
-
-/** One event of the customer's own, fired by the button. */
-export type CtaTrackingRule = {
-  id?: string;
-  type: CtaTrackingType;
-  fire: CtaTrackingFire;
-  /** Google Ads: AW-123456789/AbCdEf */
-  send_to?: string;
-  /** GA4 / GTM / Meta event name. */
-  event?: string;
-  value?: number;
-  currency?: string;
-  /** Custom: the customer's own code. */
-  code?: string;
-  category?: "analytics" | "marketing";
-  name?: string;
-};
-
-export type CtaSiteButtonKind =
-  | "link"
-  | "phone"
-  | "email"
-  | "whatsapp"
-  | "button"
-  | "form";
-
-/** A button the site already has, found by a scan or picked by hand. */
-export type CtaSiteButton = {
-  key: string;
-  kind: CtaSiteButtonKind;
-  label: string;
-  /** Same-site path ("/kontakt"), tel:/mailto:, or another site's URL. */
-  href: string;
-  sel: string;
-  /** Paths it was seen on. */
-  pages: string[];
-  /** On (almost) every page: header or footer. */
-  sitewide: boolean;
-  source: "scan" | "pick";
-  /** missing = the latest scan did not see it. */
-  status: "found" | "missing";
-  last_seen: string;
-  tracking: CtaTrackingRule[];
-};
-
-/** Which tags re:cookie loads on the site. */
-export type CtaSiteTags = {
-  cookie_plugin: boolean;
-  google_ads: boolean;
-  ga4: boolean;
-  gtm: boolean;
-  meta: boolean;
-  /**
-   * re:cookie's "Ask visitors first": ask; off (no banner, every tag loads);
-   * region (only visitors in Europe are asked). Missing on an older API.
-   */
-  consent_mode?: "ask" | "off" | "region";
 };
 
 export type ReAppointmentButton = ReAppointmentButtonConfig & {
@@ -589,7 +522,41 @@ export type ReBannerLinkTarget = {
   url: string;
 };
 
-/* ── Tag manager (re-tag-manager plugin) ──────────────────────────────── */
+/* ── Tag manager (inside CTA Buttons; the re:appointment plugin 1.4+) ─── */
+
+export type CtaTrackingType = "google_ads" | "ga4" | "gtm" | "meta" | "custom";
+
+/** click = when clicked; submit = when the form it opens was sent. */
+export type CtaTrackingFire = "click" | "submit";
+
+/** One event of the customer's own, fired by the button. */
+export type CtaTrackingRule = {
+  id?: string;
+  type: CtaTrackingType;
+  fire: CtaTrackingFire;
+  /** Google Ads: AW-123456789/AbCdEf */
+  send_to?: string;
+  /** GA4 / GTM / Meta event name. */
+  event?: string;
+  /** Custom: the customer's own code. */
+  code?: string;
+  category?: "analytics" | "marketing";
+  name?: string;
+};
+
+/** Which tags re:cookie loads on the site. */
+export type CtaSiteTags = {
+  cookie_plugin: boolean;
+  google_ads: boolean;
+  ga4: boolean;
+  gtm: boolean;
+  meta: boolean;
+  /**
+   * re:cookie's "Ask visitors first": ask; off (no banner, every tag loads);
+   * region (only visitors in Europe are asked). Missing on an older API.
+   */
+  consent_mode?: "ask" | "off" | "region";
+};
 
 /** One counted click: an element of the site and the name its clicks go under. */
 export type TmTag = {

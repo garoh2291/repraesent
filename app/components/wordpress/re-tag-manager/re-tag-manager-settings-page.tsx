@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useParams, useSearchParams } from "react-router";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
-import { Check, ChevronsUpDown, Info, Monitor, MousePointerClick, Navigation, Smartphone } from "lucide-react";
+import { ArrowLeft, Check, ChevronsUpDown, Info, Monitor, MousePointerClick, Navigation, Smartphone } from "lucide-react";
 import { toast } from "sonner";
 import { extractErrorMessage } from "~/lib/api/axios-instance";
 import { getTagManagerPages } from "~/lib/api/wordpress-hub";
@@ -17,7 +17,7 @@ import { PluginSettingsLoadingPage } from "~/components/wordpress/plugin-setting
 import { PageShell, SectionCard } from "~/components/wordpress/fields";
 import { MAX_TAGS, pageTitle, readPreviewSpot, squashName, useTagManager, writePreviewSpot } from "./tag-manager-logic";
 import { SiteFrame, type FramePick } from "./site-frame";
-import { TagForm, TagList, type TagFormValues } from "./tag-panel";
+import { TagForm, TagList, TagOverview, type TagFormValues } from "./tag-panel";
 
 type Panel =
   | { kind: "list" }
@@ -40,9 +40,11 @@ function useWide(): boolean {
 }
 
 /**
- * Website → Tag manager, inside the dashboard: the owner's website on the
- * left (pick a button right there), what they count on the right. On phones
- * the website comes first and the form opens in the app's bottom drawer.
+ * Website → Tag manager, inside the dashboard. First an overview: cards with
+ * every click the owner counts. "Pick a button" (or "Show on the page") opens
+ * the owner's website on the left (pick a button right there), what they count
+ * on the right. On phones the website comes first and the form opens in the
+ * app's bottom drawer.
  */
 export function ReTagManagerSettingsPage() {
   const { t } = useTranslation();
@@ -74,6 +76,10 @@ export function ReTagManagerSettingsPage() {
   useEffect(() => {
     writePreviewSpot(pluginUuid, { page: shownPath });
   }, [pluginUuid, shownPath]);
+  // The website (and the picker) is open; otherwise the overview. In the
+  // address, so Back returns to the overview. Links that name a tag or a
+  // re-pick open the website straight away.
+  const onSite = params.get("site") === "1" || params.has("tag") || params.has("repick");
   const rememberScroll = useCallback(
     (path: string, y: number) => writePreviewSpot(pluginUuid, { yPath: path, y }),
     [pluginUuid],
@@ -93,25 +99,88 @@ export function ReTagManagerSettingsPage() {
   const [pageMenu, setPageMenu] = useState(false);
   // The name being typed in the form, shown under the picked button.
   const [draftName, setDraftName] = useState("");
+  // Phones: how much of the preview the form sheet covers, so the picked
+  // button is scrolled above it instead of hiding under it.
+  const frameBoxRef = useRef<HTMLDivElement | null>(null);
+  const [sheetInset, setSheetInset] = useState(0);
+
+  // Opening the website on another page: one address change (page + site),
+  // so Back returns to the overview and the two never race.
+  const wantSite = useRef(false);
 
   // Keep the address in step, so a link / reload / back lands on the same page.
   useEffect(() => {
     const next = new URLSearchParams(params);
     if (requested === "/") next.delete("page");
     else next.set("page", requested);
+    if (next.has("tag") || next.has("repick")) next.set("site", "1");
     next.delete("tag");
     next.delete("repick");
+    if (wantSite.current) {
+      wantSite.current = false;
+      next.set("site", "1");
+      setParams(next);
+      return;
+    }
     if (next.toString() !== params.toString()) setParams(next, { replace: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [requested]);
 
   const dirty = panel.kind === "new" || (panel.kind === "repick" && !!panel.pick);
 
+  const sheetOpen = !wide && panel.kind !== "list";
+  useEffect(() => {
+    if (!sheetOpen) {
+      setSheetInset(0);
+      return;
+    }
+    // Bring the preview to the top of the screen, then measure once the sheet
+    // has slid in (and again whenever the window size changes).
+    frameBoxRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+    const measure = () => {
+      const box = frameBoxRef.current?.getBoundingClientRect();
+      const sheet = document.querySelector<HTMLElement>('[data-slot="drawer-content"]')?.getBoundingClientRect();
+      if (!box || !sheet) return;
+      setSheetInset(Math.max(0, Math.round(box.bottom - sheet.top)));
+    };
+    const timer = setTimeout(measure, 600);
+    window.addEventListener("resize", measure);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("resize", measure);
+    };
+  }, [sheetOpen, panel]);
+
   const toList = useCallback(() => {
     setPanel({ kind: "list" });
     setPendingNav(null);
     setDraftName("");
   }, []);
+
+  // Phones: the back button closes the sheet instead of leaving Tag manager.
+  // An extra history entry (same address, same router state) is added while
+  // the sheet is open and taken away again when it closes some other way.
+  const backArmed = useRef(false);
+  useEffect(() => {
+    if (!sheetOpen) {
+      if (backArmed.current) {
+        backArmed.current = false;
+        window.history.back();
+      }
+      return;
+    }
+    if (!backArmed.current) {
+      window.history.pushState(window.history.state, "");
+      backArmed.current = true;
+    }
+    const onPop = () => {
+      if (!backArmed.current) return;
+      backArmed.current = false;
+      toList();
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, [sheetOpen, toList]);
 
   function goTo(path: string) {
     setPageMenu(false);
@@ -144,9 +213,11 @@ export function ReTagManagerSettingsPage() {
     [tm.tags],
   );
 
+  // From the side list an every-page tag stays on the page shown; from the
+  // overview ("Show on the page") it opens where it was picked.
   const openTag = useCallback(
-    (tag: TmTag) => {
-      const page = tag.scope === "all" ? shownPath : tag.page;
+    (tag: TmTag, ownPage = false) => {
+      const page = tag.scope === "all" && !ownPage ? shownPath : tag.page;
       if (page !== requested) setRequested(page);
       setPanel({ kind: "edit", tagId: tag.id });
       setFocus((f) => ({ id: tag.id, n: (f?.n ?? 0) + 1 }));
@@ -162,6 +233,34 @@ export function ReTagManagerSettingsPage() {
     },
     [requested],
   );
+
+  function openSite() {
+    if (params.get("site") === "1") return;
+    const next = new URLSearchParams(params);
+    next.set("site", "1");
+    if (requested === "/") next.delete("page");
+    else next.set("page", requested);
+    setParams(next);
+  }
+
+  /** Open the website on `page`, then do `act` (which may move to that page). */
+  function openSiteAt(page: string, act: () => void) {
+    if (onSite) return act();
+    if (page !== requested) {
+      wantSite.current = true;
+      act();
+    } else {
+      act();
+      openSite();
+    }
+  }
+
+  function toOverview() {
+    toList();
+    const next = new URLSearchParams(params);
+    next.delete("site");
+    setParams(next);
+  }
 
   const frameTags = useMemo(
     () => tm.tags.map((x) => ({ id: x.id, name: x.name, sel: x.selector, scope: x.scope, page: x.page })),
@@ -195,14 +294,24 @@ export function ReTagManagerSettingsPage() {
         l("counting", "Counting “{{name}}”. Live on your website within a minute.", { name: values.name }),
         { remove: [id] },
       );
+      if (values.alsoGoal) {
+        const goal = await tm.addGoal(values.name);
+        if (goal === "full") {
+          toast(l("goalsFull", "Counting it. You already have 20 goals, so it isn't in Your goals."));
+        }
+      }
     } else if (panel.kind === "edit") {
       const tag = tm.tags.find((x) => x.id === panel.tagId);
       if (!tag) return toList();
+      const renamed = values.name !== tag.name;
       await tm.saveWithUndo(
         { upsert: [{ id: tag.id, name: values.name, events: values.events }] },
-        values.name !== tag.name ? l("renamed", "Renamed to “{{name}}”.", { name: values.name }) : l("saved", "Saved."),
+        renamed ? l("renamed", "Renamed to “{{name}}”.", { name: values.name }) : l("saved", "Saved."),
         { upsert: [{ id: tag.id, name: tag.name, events: tag.events }] },
+        renamed ? () => void tm.renameGoals(values.name, tag.name) : undefined,
       );
+      // Clicks arrive under the new name from now on: its goal follows.
+      if (renamed) await tm.renameGoals(tag.name, values.name);
     } else if (panel.kind === "repick" && panel.pick) {
       const tag = tm.tags.find((x) => x.id === panel.tagId);
       if (!tag) return toList();
@@ -237,13 +346,13 @@ export function ReTagManagerSettingsPage() {
         })}
       </p>
       <div className="flex gap-2">
-        <Button size="sm" className="flex-1" onClick={() => setPendingNav(null)}>
+        <Button size="sm" className="flex-1 max-sm:h-11" onClick={() => setPendingNav(null)}>
           {l("keepEditing", "Keep editing")}
         </Button>
         <Button
           size="sm"
           variant="outline"
-          className="flex-1"
+          className="flex-1 max-sm:h-11"
           onClick={() => {
             const go = pendingNav;
             toList();
@@ -271,11 +380,20 @@ export function ReTagManagerSettingsPage() {
         onStop={editTag && panel.kind === "edit" ? () => stop(editTag) : undefined}
         errorOf={tm.errorOf}
         onDraftName={setDraftName}
+        people={editTag ? tm.peopleFor(editTag.name) : null}
       />
     );
 
   const list = (
-    <TagList tags={tm.tags} pages={pages} shownPath={shownPath} onOpen={openTag} onRepick={repickTag} />
+    <TagList
+      tags={tm.tags}
+      pages={pages}
+      shownPath={shownPath}
+      onOpen={openTag}
+      onRepick={repickTag}
+      peopleFor={tm.peopleFor}
+      inGoals={(name) => tm.goalFor(name) !== null}
+    />
   );
 
   const currentTitle = shownPath === "/" ? l("homePage", "Home page") : pageTitle(pages, shownPath);
@@ -284,7 +402,7 @@ export function ReTagManagerSettingsPage() {
     <div className="flex flex-wrap items-center gap-2 border-b px-3 py-2.5 sm:px-4">
       <Popover open={pageMenu} onOpenChange={setPageMenu}>
         <PopoverTrigger asChild>
-          <Button variant="outline" role="combobox" aria-expanded={pageMenu} className="h-10 min-w-0 flex-1 justify-between sm:max-w-xs">
+          <Button variant="outline" role="combobox" aria-expanded={pageMenu} className="h-10 min-w-0 flex-1 justify-between max-sm:h-11 max-sm:basis-full sm:max-w-xs">
             <span className="min-w-0 truncate text-left">
               {currentTitle}
               <span className="ml-2 font-mono text-xs text-muted-foreground">{shownPath}</span>
@@ -320,12 +438,13 @@ export function ReTagManagerSettingsPage() {
         value={mode}
         onValueChange={(v) => v && setMode(v as "pick" | "browse")}
         aria-label={l("modeLabel", "Mode")}
+        className="max-sm:w-full"
       >
-        <ToggleGroupItem value="pick" className="h-10 gap-1.5 px-3">
+        <ToggleGroupItem value="pick" className="h-10 gap-1.5 px-3 max-sm:h-11 max-sm:flex-1">
           <MousePointerClick className="h-4 w-4" />
           {l("modePick", "Pick")}
         </ToggleGroupItem>
-        <ToggleGroupItem value="browse" className="h-10 gap-1.5 px-3">
+        <ToggleGroupItem value="browse" className="h-10 gap-1.5 px-3 max-sm:h-11 max-sm:flex-1">
           <Navigation className="h-4 w-4" />
           {l("modeBrowse", "Browse")}
         </ToggleGroupItem>
@@ -368,6 +487,7 @@ export function ReTagManagerSettingsPage() {
   const site = (
     <SectionCard className="flex flex-col">
       {toolbar}
+      <div ref={frameBoxRef}>
       <SiteFrame
         pluginUuid={pluginUuid as string}
         requested={requested}
@@ -376,7 +496,7 @@ export function ReTagManagerSettingsPage() {
         onPick={onPick}
         onCopyChange={setIsCopy}
         mode={mode}
-        view={wide ? view : "desktop"}
+        view={wide ? view : "fit"}
         tags={frameTags}
         picked={picked}
         selected={selected}
@@ -384,8 +504,10 @@ export function ReTagManagerSettingsPage() {
         restore={restore}
         onScroll={rememberScroll}
         focus={focus}
+        bottomInset={sheetInset}
         className={wide ? "h-[calc(100dvh-19rem)] min-h-[520px]" : "h-[70vh] min-h-[380px]"}
       />
+      </div>
       {hint}
     </SectionCard>
   );
@@ -401,12 +523,44 @@ export function ReTagManagerSettingsPage() {
             {l("intro", "Count clicks on any button or link of your website. Pick it on your page, give it a name, and the clicks show up in Results.")}
           </p>
         </div>
+        {tm.hasSite ? (
+          onSite ? (
+            <Button variant="outline" className="h-10 shrink-0 max-sm:h-11 max-sm:w-full" onClick={toOverview}>
+              <ArrowLeft className="h-4 w-4" />
+              {l("backToList", "All counted clicks")}
+            </Button>
+          ) : tm.tags.length > 0 ? (
+            <Button className="h-11 shrink-0 max-sm:w-full" onClick={openSite} disabled={tm.tags.length >= MAX_TAGS}>
+              <MousePointerClick className="h-4 w-4" />
+              {l("pickButton", "Pick a button")}
+            </Button>
+          ) : null
+        ) : null}
       </div>
 
       {!tm.hasSite ? (
         <div className="rounded-2xl border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
           {t("wordpress.reAppointment.noSite", "This workspace doesn't have a WordPress site connected yet.")}
         </div>
+      ) : !onSite ? (
+        <section className="space-y-3 app-fade-up app-fade-up-d1">
+          {tm.tags.length > 0 ? (
+            <div className="flex items-baseline justify-between gap-3">
+              <h2 className="text-lg font-semibold">{l("listTitle", "Clicks you count")}</h2>
+              <span className="text-sm tabular-nums text-muted-foreground">{counter}</span>
+            </div>
+          ) : null}
+          <TagOverview
+            tags={tm.tags}
+            pages={pages}
+            peopleFor={tm.peopleFor}
+            inGoals={(name) => tm.goalFor(name) !== null}
+            onShow={(tag) => openSiteAt(tag.page, () => openTag(tag, true))}
+            onRepick={(tag) => openSiteAt(tag.page, () => repickTag(tag))}
+            onStop={stop}
+            onPick={openSite}
+          />
+        </section>
       ) : wide ? (
         <div className="grid grid-cols-[minmax(0,1fr)_360px] items-start gap-4 xl:gap-6 app-fade-up app-fade-up-d1">
           {site}

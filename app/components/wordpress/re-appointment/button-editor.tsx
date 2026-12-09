@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ArrowLeft, Copy, LayoutTemplate, Pencil, Radar, Save, Zap } from "lucide-react";
+import { ArrowLeft, Copy, LayoutTemplate, Pencil, Save, Zap } from "lucide-react";
 import type {
-  CtaSiteTags,
   ReAppointmentActionType,
   ReAppointmentButtonConfig,
   ReAppointmentPage,
@@ -19,17 +18,7 @@ import {
 import { RadioGroup, RadioGroupItem } from "~/components/ui/radio-group";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui/tabs";
 import { Textarea } from "~/components/ui/textarea";
-import {
-  ACTION_TYPES,
-  ACTION_TYPE_I18N,
-  opensOurForm,
-  ourFormId,
-  shortcodeFor,
-  type SetConfig,
-} from "./constants";
-import { TrackingEditor } from "./tracking-editor";
-import { useForms } from "~/lib/hooks/useForms";
-import { buildPublicFormUrl } from "~/lib/config";
+import { ACTION_TYPES, ACTION_TYPE_I18N, shortcodeFor, type SetConfig } from "./constants";
 import {
   CardHeader,
   ColorInput,
@@ -51,14 +40,13 @@ import {
   type OverlayStringMap,
 } from "~/lib/wordpress/plugin-i18n";
 
-type TabId = "action" | "design" | "placement" | "tracking";
+type TabId = "action" | "design" | "placement";
 
 export function ButtonEditor({
   draft,
   buttonId,
   pages,
   slots,
-  tags,
   saving,
   onSet,
   onSave,
@@ -70,8 +58,6 @@ export function ButtonEditor({
   buttonId: number;
   pages: ReAppointmentPage[];
   slots: ReAppointmentSlot[];
-  /** Which tags the site loads, for "not on your website yet" warnings. */
-  tags?: CtaSiteTags;
   saving: boolean;
   onSet: SetConfig;
   /** Source-language save (full button config). */
@@ -172,14 +158,6 @@ export function ButtonEditor({
 
   const action = draft.action_type;
   const showUrl = action === "modal-iframe" || action === "url";
-
-  // "Show one of your forms": our hosted forms, picked instead of pasted.
-  const formsQuery = useForms(action === "modal-iframe");
-  const publishedForms = (formsQuery.data ?? []).filter(
-    (f) => f.status === "published",
-  );
-  const pickedFormId = ourFormId(draft.url);
-  const canFireOnSubmit = opensOurForm(draft);
   const showModalSize = action === "modal-iframe" || action === "modal-html";
 
   const shortcode = buttonId ? shortcodeFor(buttonId) : "";
@@ -250,10 +228,7 @@ export function ButtonEditor({
             "wordpress.reAppointment.buttonSettings",
             "Button settings",
           )}
-          // Four tabs wrap to two rows on a phone: the list must grow with
-          // them (the base TabsList pins its height, so override at the same
-          // specificity).
-          className="h-auto w-full flex-wrap justify-start gap-1 group-data-[orientation=horizontal]/tabs:h-auto max-sm:group-data-[orientation=horizontal]/tabs:h-auto sm:w-fit"
+          className="h-auto w-full flex-wrap justify-start gap-1 sm:w-fit"
         >
           <TabsTrigger value="action" className="gap-1.5">
             <Zap className="h-3.5 w-3.5" />
@@ -266,15 +241,6 @@ export function ButtonEditor({
           <TabsTrigger value="placement" className="gap-1.5">
             <LayoutTemplate className="h-3.5 w-3.5" />
             {t("wordpress.reAppointment.tabPlacement", "Placement")}
-          </TabsTrigger>
-          <TabsTrigger value="tracking" className="gap-1.5">
-            <Radar className="h-3.5 w-3.5" />
-            {t("wordpress.cta.tabTracking", "Google & Meta")}
-            {draft.tracking.length > 0 ? (
-              <span className="ml-0.5 rounded-full bg-muted px-1.5 text-[11px] tabular-nums text-muted-foreground">
-                {draft.tracking.length}
-              </span>
-            ) : null}
           </TabsTrigger>
         </TabsList>
 
@@ -317,44 +283,6 @@ export function ButtonEditor({
                   ))}
                 </RadioGroup>
               </Field>
-
-              {action === "modal-iframe" && publishedForms.length > 0 ? (
-                <Field>
-                  <Label htmlFor="reappt-form">
-                    {t("wordpress.cta.showForm", "Show one of your forms")}
-                  </Label>
-                  <NativeSelect
-                    id="reappt-form"
-                    className="w-full max-w-full"
-                    value={
-                      pickedFormId &&
-                      publishedForms.some((f) => f.id === pickedFormId)
-                        ? pickedFormId
-                        : ""
-                    }
-                    onChange={(e) => {
-                      if (e.target.value) {
-                        onSet("url", buildPublicFormUrl(e.target.value));
-                      }
-                    }}
-                  >
-                    <NativeSelectOption value="">
-                      {t("wordpress.cta.otherAddress", "— Another address (below) —")}
-                    </NativeSelectOption>
-                    {publishedForms.map((f) => (
-                      <NativeSelectOption key={f.id} value={f.id}>
-                        {f.name}
-                      </NativeSelectOption>
-                    ))}
-                  </NativeSelect>
-                  <FieldHint>
-                    {t(
-                      "wordpress.cta.showFormHint",
-                      "Inquiries sent through it show which button and page they came from.",
-                    )}
-                  </FieldHint>
-                </Field>
-              ) : null}
 
               {showUrl ? (
                 <Field>
@@ -728,26 +656,6 @@ export function ButtonEditor({
             onSet={onSet}
             buttonId={buttonId}
           />
-        </TabsContent>
-
-        <TabsContent value="tracking" className="mt-0">
-          <SectionCard>
-            <CardHeader
-              title={t("wordpress.cta.tabTrackingTitle", "Google & Meta events")}
-              subtitle={t(
-                "wordpress.cta.tabTrackingSubtitle",
-                "Send your own Google Ads, Google Analytics or Meta event when this button is used.",
-              )}
-            />
-            <div className="p-5 sm:p-6">
-              <TrackingEditor
-                rules={draft.tracking}
-                onChange={(next) => onSet("tracking", next)}
-                tags={tags}
-                canFireOnSubmit={canFireOnSubmit}
-              />
-            </div>
-          </SectionCard>
         </TabsContent>
       </Tabs>
 
