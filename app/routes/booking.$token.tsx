@@ -20,6 +20,7 @@ import i18n from "~/i18n";
 import { createInstance, type i18n as I18nInstance } from "i18next";
 import { PUBLIC_BOOKING_HY } from "~/lib/appointment-book/public-hy";
 import { PUBLIC_BOOKING_CS } from "~/lib/appointment-book/public-cs";
+import { PUBLIC_BOOKING_ES } from "~/lib/appointment-book/public-es";
 import { DocumentScheme } from "~/components/forms/PublicShell";
 import { Button } from "~/components/ui/button";
 import { Textarea } from "~/components/ui/textarea";
@@ -54,11 +55,15 @@ if (!i18n.hasResourceBundle("hy", "translation")) {
 if (!i18n.hasResourceBundle("cs", "translation")) {
   i18n.addResourceBundle("cs", "translation", PUBLIC_BOOKING_CS, true, false);
 }
+// Spanish the same way.
+if (!i18n.hasResourceBundle("es", "translation")) {
+  i18n.addResourceBundle("es", "translation", PUBLIC_BOOKING_ES, true, false);
+}
 
 /**
  * The customer's language for this page, as its own i18next instance. The
  * app's instance only resolves the app's four languages (supportedLngs), so
- * getFixedT("hy" | "cs") silently fell back to German; a separate instance
+ * getFixedT("hy" | "cs" | "es") silently fell back to German; a separate instance
  * keeps the app's language detection untouched. Missing words fall back to
  * English. One per language, built on first use.
  */
@@ -128,7 +133,7 @@ function AppointmentCard({ token, view }: { token: string; view: PublicAppointme
   const t = pageI18n.t;
   // The language the customer booked in, its own clock: 12-hour for English,
   // 24-hour elsewhere — the same as the time buttons below.
-  const intl = { en: "en-US", de: "de-DE", fr: "fr-FR", nl: "nl-NL", hy: "hy-AM", cs: "cs-CZ" }[view.locale];
+  const intl = { en: "en-US", de: "de-DE", fr: "fr-FR", nl: "nl-NL", hy: "hy-AM", cs: "cs-CZ", es: "es-ES" }[view.locale];
   // The time picker is shared with the app and reads the app's language; give
   // it the customer's instead, so the whole page speaks one language.
   const pickerI18n = pageI18n;

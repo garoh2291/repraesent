@@ -1571,7 +1571,8 @@
       "fr": "Français",
       "nl": "Nederlands",
       "hy": "Հայերեն",
-      "cs": "Čeština"
+      "cs": "Čeština",
+      "es": "Español"
     },
     "invoices": {
       "title": "Rechnungen",

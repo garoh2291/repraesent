@@ -751,7 +751,8 @@ ${s} .rf-appt-cal-ttl, ${s} .rf-appt-tz {
   line-height: 1.2;
   color: var(--rf-text);
 }
-${s} .rf-appt-cal-ttl { text-transform: capitalize; }
+/* First letter only: "diciembre de 2026" must not become "Diciembre De 2026". */
+${s} .rf-appt-cal-ttl::first-letter { text-transform: uppercase; }
 ${s} .rf-appt-tz {
   width: 100%;
   height: 44px;
@@ -929,7 +930,8 @@ ${s} .rf-appt-times .rf-appt-empty, ${s} .rf-appt-times .rf-appt-loading { paddi
 /* .rf-appt-soon, not -next: that name is the day strip's forward arrow. */
 ${s} .rf-appt-soon { display: flex; flex-direction: column; gap: 14px; }
 ${s} .rf-appt-next-grp { display: flex; flex-direction: column; gap: 8px; }
-${s} .rf-appt-next-day { font-weight: 600; font-size: calc(${d.font} * 0.96); text-transform: capitalize; }
+${s} .rf-appt-next-day { font-weight: 600; font-size: calc(${d.font} * 0.96); }
+${s} .rf-appt-next-day::first-letter { text-transform: uppercase; }
 ${s} .rf-appt-next-times {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));

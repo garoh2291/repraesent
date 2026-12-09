@@ -95,6 +95,8 @@ export function defaultPhoneCountry(locale: string | undefined | null): string {
       return "AM";
     case "cs":
       return "CZ";
+    case "es":
+      return "ES";
     default:
       // English forms are US English.
       return "US";

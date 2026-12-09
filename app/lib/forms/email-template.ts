@@ -72,6 +72,14 @@ const COPY: Record<FormLocale, Copy> = {
     footer:
       "Tento e-mail dostáváte, protože jste odeslali formulář na našem webu.",
   },
+  es: {
+    subject: "Gracias",
+    heading: "¡Gracias por ponerse en contacto con nosotros!",
+    greeting: "Hola:",
+    body: "Hemos recibido su mensaje y le responderemos pronto.",
+    footer:
+      "Recibe este correo porque ha enviado un formulario en nuestro sitio web.",
+  },
 };
 
 function render(copy: Copy): string {

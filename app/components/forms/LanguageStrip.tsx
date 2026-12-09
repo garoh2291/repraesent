@@ -43,13 +43,14 @@ import { FORM_LOCALES, type FormLocale } from "~/lib/forms/schema";
  * identically everywhere. Emoji flags would have been one line, but Windows
  * ships no flag glyphs and would have shown bare "GB"/"DE" letter pairs.
  */
-const LOCALE_COUNTRY: Record<FormLocale, "US" | "DE" | "FR" | "NL" | "AM" | "CZ"> = {
+const LOCALE_COUNTRY: Record<FormLocale, "US" | "DE" | "FR" | "NL" | "AM" | "CZ" | "ES"> = {
   en: "US",
   de: "DE",
   fr: "FR",
   nl: "NL",
   hy: "AM",
   cs: "CZ",
+  es: "ES",
 };
 
 export function LocaleFlag({
