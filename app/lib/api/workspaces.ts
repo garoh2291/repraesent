@@ -35,7 +35,12 @@ export interface WorkspaceDetail {
   /** Optional: older backends don't send it (deploy skew). */
   avatar_url?: string | null;
   avatar_thumb_url?: string | null;
+  /** Team language: invitation emails go out in it. Older backends omit it. */
+  locale?: TeamLocale;
 }
+
+export type TeamLocale = "en" | "de" | "fr" | "nl";
+export const TEAM_LOCALES: TeamLocale[] = ["en", "de", "fr", "nl"];
 
 export async function getWorkspaceDetail(): Promise<WorkspaceDetail> {
   const response = await apiClient.get<WorkspaceDetail>("/users/me/workspace");
@@ -92,11 +97,23 @@ export interface InviteMemberResult {
 
 export async function inviteWorkspaceMembers(
   emails: string[],
-  role: "admin" | "editor" | "viewer"
+  role: "admin" | "editor" | "viewer",
+  locale?: TeamLocale
 ): Promise<{ results: InviteMemberResult[] }> {
   const response = await apiClient.post<{ results: InviteMemberResult[] }>(
     "/users/me/workspace/members/invite",
-    { emails, role }
+    { emails, role, ...(locale ? { locale } : {}) }
+  );
+  return response.data;
+}
+
+/** Settings → Team (admins): the language invitations go out in. */
+export async function updateTeamLocale(
+  locale: TeamLocale
+): Promise<{ locale: TeamLocale }> {
+  const response = await apiClient.put<{ locale: TeamLocale }>(
+    "/users/me/workspace/locale",
+    { locale }
   );
   return response.data;
 }

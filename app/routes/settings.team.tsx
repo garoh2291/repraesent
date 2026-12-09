@@ -22,8 +22,12 @@ import {
   updateWorkspaceMember,
   removeWorkspaceMember,
   resendWorkspaceInvite,
+  updateTeamLocale,
+  type TeamLocale,
   type WorkspaceDetail,
 } from "~/lib/api/workspaces";
+import { TeamLanguageSelect } from "~/components/team/team-language-select";
+import { LANGUAGE_NAMES } from "~/i18n/language-names";
 import { InviteMembersDialog } from "~/components/team/invite-members-dialog";
 import { SignInCopyDialog } from "~/components/team/sign-in-copy-dialog";
 import { InquiryAlertsOverview } from "~/components/team/inquiry-alerts-overview";
@@ -142,6 +146,22 @@ export default function SettingsTeam() {
       queryClient.invalidateQueries({ queryKey: ["auth"] }),
     ]);
   };
+
+  const teamLocaleMutation = useMutation({
+    mutationFn: (locale: TeamLocale) => updateTeamLocale(locale),
+    onSuccess: ({ locale }) => {
+      queryClient.setQueryData<WorkspaceDetail>(
+        ["workspaceDetail", currentWorkspace?.id],
+        (prev) => (prev ? { ...prev, locale } : prev),
+      );
+      toast.success(
+        t("settings.members.teamLanguageSaved", {
+          language: LANGUAGE_NAMES[locale],
+        }),
+      );
+    },
+    onError: (error) => toast.error(extractErrorMessage(error)),
+  });
 
   const wsAvatarUpload = useMutation({
     mutationFn: async ({ file, thumb }: { file: File; thumb?: Blob }) =>
@@ -576,6 +596,35 @@ export default function SettingsTeam() {
             </div>
           )}
         </SettingsSection>
+
+        {workspace.locale ? (
+          <SettingsSection
+            label={t("settings.members.teamLanguageTitle")}
+            description={t("settings.members.teamLanguageDescription")}
+          >
+            <div className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+              {isAdmin ? (
+                <TeamLanguageSelect
+                  value={workspace.locale}
+                  onChange={(l) => {
+                    if (l !== workspace.locale) teamLocaleMutation.mutate(l);
+                  }}
+                  ariaLabel={t("settings.members.teamLanguageTitle")}
+                  className="sm:max-w-xs"
+                />
+              ) : (
+                <div className="space-y-0.5">
+                  <p className="text-sm font-medium text-foreground">
+                    {LANGUAGE_NAMES[workspace.locale]}
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    {t("settings.members.teamLanguageAdminOnly")}
+                  </p>
+                </div>
+              )}
+            </div>
+          </SettingsSection>
+        ) : null}
       </div>
 
       <DoorboostMigrationSection />
@@ -584,6 +633,7 @@ export default function SettingsTeam() {
         open={inviteOpen}
         onOpenChange={setInviteOpen}
         workspaceId={currentWorkspace?.id}
+        teamLocale={workspace.locale}
       />
 
       <SignInCopyDialog
