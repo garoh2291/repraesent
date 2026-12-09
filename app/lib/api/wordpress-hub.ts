@@ -1,5 +1,6 @@
 import { apiClient } from "./axios-instance";
 import type {
+  TmPage,
   ReAppointmentButton,
   ReAppointmentButtonConfig,
   ReAppointmentPage,
@@ -155,7 +156,8 @@ export type WpPluginSettingsKind =
   | "re-translate"
   | "re-visible"
   | "re-banner"
-  | "re-accessibility";
+  | "re-accessibility"
+  | "re-tag-manager";
 
 /** A single plugin installed on the workspace's WordPress site. */
 export interface WpPlugin {
@@ -567,6 +569,43 @@ export async function deleteWorkspaceReBanner(
 ): Promise<{ success: true; id: number }> {
   const res = await apiClient.delete<{ success: true; id: number }>(
     `/wordpress/site/plugins/${pluginUuid}/banners/${bannerId}`,
+  );
+  return res.data;
+}
+
+/* ── Tag manager (inside CTA Buttons) ─────────────────────────────────── */
+
+
+export async function getTagPickerUrl(
+  pluginUuid: string,
+  parentOrigin: string,
+  path: string,
+): Promise<{ picker_url: string; expires_at: string }> {
+  const res = await apiClient.get<{ picker_url: string; expires_at: string }>(
+    `/wordpress/site/plugins/${pluginUuid}/tag-picker-url`,
+    { params: { parentOrigin, path } },
+  );
+  return res.data;
+}
+
+/** The page in picker mode, downloaded by the API, for sites that refuse to be framed. */
+export async function getTagPageCopy(
+  pluginUuid: string,
+  parentOrigin: string,
+  path: string,
+): Promise<{ url: string; html: string }> {
+  const res = await apiClient.get<{ url: string; html: string }>(
+    `/wordpress/site/plugins/${pluginUuid}/tag-page-copy`,
+    { params: { parentOrigin, path }, timeout: 60_000 },
+  );
+  return res.data;
+}
+
+export async function getTagManagerPages(
+  pluginUuid: string,
+): Promise<{ pages: TmPage[] }> {
+  const res = await apiClient.get<{ pages: TmPage[] }>(
+    `/wordpress/site/plugins/${pluginUuid}/pages`,
   );
   return res.data;
 }

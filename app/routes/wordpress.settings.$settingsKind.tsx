@@ -12,6 +12,7 @@ import { ReTranslateSettingsPage } from "~/components/wordpress/re-translate-set
 import { ReVisibleSettingsPage } from "~/components/wordpress/re-visible-settings-page";
 import { ReBannerSettingsPage } from "~/components/wordpress/re-banner-settings-page";
 import { ReAccessibilitySettingsPage } from "~/components/wordpress/re-accessibility-settings-page";
+import { ReTagManagerSettingsPage } from "~/components/wordpress/re-tag-manager/re-tag-manager-settings-page";
 import { useResolvePluginKind } from "~/lib/hooks/useWorkspaceWpPluginCatalog";
 import { wordpressPluginSettingsPath } from "~/lib/utils/wordpress-plugin-kind";
 import { useWorkspaceWpSite } from "~/lib/hooks/useWorkspaceWpSite";
@@ -118,6 +119,8 @@ export default function WordPressPluginSettingsRoute() {
         return <ReBannerSettingsPage />;
       case "re-accessibility":
         return <ReAccessibilitySettingsPage />;
+      case "re-tag-manager":
+        return <ReTagManagerSettingsPage />;
     }
   })();
 

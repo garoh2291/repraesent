@@ -21,6 +21,8 @@ import { Switch } from "~/components/ui/switch";
 const SHELL_WIDTHS = {
   md: "max-w-[1280px]",
   lg: "max-w-[1400px]",
+  /** Edge to edge, like Deals: screens built around a big preview. */
+  full: "max-w-none",
 } as const;
 
 export function PageShell({

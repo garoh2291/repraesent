@@ -521,3 +521,62 @@ export type ReBannerLinkTarget = {
   type: "page" | "post";
   url: string;
 };
+
+/* ── Tag manager (inside CTA Buttons; the re:appointment plugin 1.4+) ─── */
+
+export type CtaTrackingType = "google_ads" | "ga4" | "gtm" | "meta" | "custom";
+
+/** click = when clicked; submit = when the form it opens was sent. */
+export type CtaTrackingFire = "click" | "submit";
+
+/** One event of the customer's own, fired by the button. */
+export type CtaTrackingRule = {
+  id?: string;
+  type: CtaTrackingType;
+  fire: CtaTrackingFire;
+  /** Google Ads: AW-123456789/AbCdEf */
+  send_to?: string;
+  /** GA4 / GTM / Meta event name. */
+  event?: string;
+  /** Custom: the customer's own code. */
+  code?: string;
+  category?: "analytics" | "marketing";
+  name?: string;
+};
+
+/** Which tags re:cookie loads on the site. */
+export type CtaSiteTags = {
+  cookie_plugin: boolean;
+  google_ads: boolean;
+  ga4: boolean;
+  gtm: boolean;
+  meta: boolean;
+  /**
+   * re:cookie's "Ask visitors first": ask; off (no banner, every tag loads);
+   * region (only visitors in Europe are asked). Missing on an older API.
+   */
+  consent_mode?: "ask" | "off" | "region";
+};
+
+/** One counted click: an element of the site and the name its clicks go under. */
+export type TmTag = {
+  id: string;
+  name: string;
+  selector: string;
+  /** The element's visible text when it was picked. */
+  text: string;
+  kind: "button" | "link";
+  /** "page" = only on `page`; "all" = on every page (header, footer). */
+  scope: "page" | "all";
+  page: string;
+  /** The owner's own Google / Meta events, on top of the count. */
+  events: CtaTrackingRule[];
+  created_at: string;
+  updated_at: string;
+  status: "ok" | "missing";
+  missing_since: string | null;
+};
+
+export type TmPage = { id: number; title: string; path: string; home: boolean };
+
+export type ReTagManagerSettings = { tags: TmTag[] };

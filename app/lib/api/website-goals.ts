@@ -72,6 +72,10 @@ export interface GoalSuggestions {
 }
 
 export const GOALS_NOT_READY = "WEBSITE_GOALS_NOT_READY";
+/** 409 when the same goal already exists (Tag manager treats it as done). */
+export const GOAL_EXISTS = "WEBSITE_GOAL_EXISTS";
+/** 400 at the goal limit. */
+export const GOALS_FULL = "WEBSITE_GOALS_FULL";
 export const MAX_STEPS = 8;
 export const MIN_STEPS = 2;
 
@@ -108,6 +112,18 @@ export async function previewGoal(p: StatsParams, spec: GoalSpec) {
 }
 export async function createGoal(body: GoalSpec & { label: string }) {
   return (await apiClient.post<WebsiteGoal>(G, body)).data;
+}
+/** Event goals only: change what it counts (Tag manager rename); steps follow. */
+export async function updateGoalEvent(id: string, body: { label?: string; match: EventMatch }) {
+  return (await apiClient.patch<WebsiteGoal>(`${G}/${id}`, body)).data;
+}
+/** People and clicks per event name (Tag manager's cards). Null = no stats site. */
+export async function getEventCounts(p: StatsParams, names: string[]) {
+  return (
+    await apiClient.get<{ rows: { name: string; visitors: number; events: number }[] } | null>(`${G}/event-counts`, {
+      params: { ...statsQueryParams({ ...p, filters: [] }), names: JSON.stringify(names) },
+    })
+  ).data ?? null;
 }
 export async function renameGoal(id: string, label: string) {
   return (await apiClient.patch<WebsiteGoal>(`${G}/${id}`, { label })).data;
@@ -162,6 +178,8 @@ export const goalKeys = {
   preview: (ws: string, p: StatsParams, spec: GoalSpec) => ["website-goals", ws, "preview", p.from, p.to, p.tz, spec] as const,
   paths: (ws: string) => ["website-goals", ws, "paths"] as const,
   pathStats: (ws: string, id: string, p: StatsParams) => ["website-goals", ws, "path-stats", id, p] as const,
+  eventCounts: (ws: string, names: string[], p: StatsParams) =>
+    ["website-goals", ws, "event-counts", p.from, p.to, p.tz, names] as const,
 };
 
 /** Everything a goal or path change touches, in one place. */
