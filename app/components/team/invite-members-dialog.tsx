@@ -1,9 +1,11 @@
-import { useState, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { X, Mail, UserPlus } from "lucide-react";
-import { inviteWorkspaceMembers } from "~/lib/api/workspaces";
+import { inviteWorkspaceMembers, type TeamLocale } from "~/lib/api/workspaces";
+import { LANGUAGE_NAMES } from "~/i18n/language-names";
+import { TeamLanguageSelect } from "~/components/team/team-language-select";
 import { extractErrorMessage } from "~/lib/api/axios-instance";
 import { Button } from "~/components/ui/button";
 import {
@@ -35,10 +37,13 @@ export function InviteMembersDialog({
   open,
   onOpenChange,
   workspaceId,
+  teamLocale,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   workspaceId: string | undefined;
+  /** The team language; the email language starts at it. Absent on older backends. */
+  teamLocale?: TeamLocale;
 }) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
@@ -47,11 +52,17 @@ export function InviteMembersDialog({
   const [chips, setChips] = useState<Chip[]>([]);
   const [draft, setDraft] = useState("");
   const [role, setRole] = useState<Role>("editor");
+  // One language for the whole batch; starts at the team language each time.
+  const [language, setLanguage] = useState<TeamLocale | undefined>(teamLocale);
+  useEffect(() => {
+    if (open) setLanguage(teamLocale);
+  }, [open, teamLocale]);
 
   const reset = () => {
     setChips([]);
     setDraft("");
     setRole("editor");
+    setLanguage(teamLocale);
   };
 
   const addTokens = (raw: string) => {
@@ -95,7 +106,8 @@ export function InviteMembersDialog({
   const hasInvalid = chips.some((c) => !c.valid);
 
   const mutation = useMutation({
-    mutationFn: (emails: string[]) => inviteWorkspaceMembers(emails, role),
+    mutationFn: (emails: string[]) =>
+      inviteWorkspaceMembers(emails, role, language),
     onSuccess: ({ results }) => {
       const counts = results.reduce<Record<string, number>>((acc, r) => {
         acc[r.status] = (acc[r.status] ?? 0) + 1;
@@ -221,7 +233,7 @@ export function InviteMembersDialog({
               {t("settings.members.inviteRole")}
             </label>
             <Select value={role} onValueChange={(v) => setRole(v as Role)}>
-              <SelectTrigger className="h-10 w-full">
+              <SelectTrigger className="h-11 w-full">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -234,6 +246,30 @@ export function InviteMembersDialog({
               </SelectContent>
             </Select>
           </div>
+
+          {/* Language of the invitation email (team language unless changed) */}
+          {language && teamLocale ? (
+            <div className="space-y-1.5">
+              <p
+                id="invite-language-label"
+                className="block text-[11px] font-semibold uppercase tracking-widest text-muted-foreground"
+              >
+                {t("settings.members.inviteLanguage")}
+              </p>
+              <TeamLanguageSelect
+                value={language}
+                onChange={setLanguage}
+                ariaLabel={t("settings.members.inviteLanguage")}
+              />
+              <p className="text-xs text-muted-foreground">
+                {language === teamLocale
+                  ? t("settings.members.inviteLanguageSame")
+                  : t("settings.members.inviteLanguageOther", {
+                      language: LANGUAGE_NAMES[teamLocale],
+                    })}
+              </p>
+            </div>
+          ) : null}
         </div>
 
         <DialogFooter>

@@ -46,6 +46,7 @@ export function SearchSelect({
   const searchRef = useRef<HTMLInputElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   const selected = options.find((o) => o.value === value) ?? null;
   const needle = q.trim().toLowerCase();
@@ -57,7 +58,29 @@ export function SearchSelect({
   useEffect(() => {
     if (!open) return;
     setActive(Math.max(0, shown.findIndex((o) => o.value === value)));
-    if (desktopAutoFocus()) searchRef.current?.focus();
+    if (desktopAutoFocus()) searchRef.current?.focus({ preventScroll: true });
+    // The list opens inline under the trigger: near the bottom of a page or a
+    // sheet it would land below the fold, so bring the whole list into view.
+    // Smooth where it runs; some touch browsers ignore a smooth programmatic
+    // scroll inside a scrolling <main>, so check once and jump if needed.
+    let fallback: ReturnType<typeof setTimeout> | undefined;
+    const frame = requestAnimationFrame(() => {
+      const panel = panelRef.current;
+      if (!panel) return;
+      const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      panel.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+      fallback = setTimeout(() => {
+        const r = panel.getBoundingClientRect();
+        // The scroll margin keeps the list clear of the phone tab bar.
+        const margin = parseFloat(getComputedStyle(panel).scrollMarginBottom) || 0;
+        const bottom = (window.visualViewport?.height ?? window.innerHeight) - margin;
+        if (r.bottom > bottom + 1 || r.top < 0) panel.scrollIntoView({ block: "nearest" });
+      }, 450);
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      if (fallback) clearTimeout(fallback);
+    };
     // Only when opening.
   }, [open]);
 
@@ -116,7 +139,11 @@ export function SearchSelect({
       </button>
 
       {open ? (
-        <div className="mt-1.5 overflow-hidden rounded-lg border border-border bg-card" onKeyDown={onKey}>
+        <div
+          ref={panelRef}
+          className="mt-1.5 scroll-mb-4 max-sm:scroll-mb-24 overflow-hidden rounded-lg border border-border bg-card"
+          onKeyDown={onKey}
+        >
           <label className="relative block border-b border-border">
             <span className="sr-only">{searchPlaceholder ?? t("common.search", "Search")}</span>
             <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
