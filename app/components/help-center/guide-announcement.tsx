@@ -33,6 +33,7 @@ export function GuideAnnouncement() {
 
   const eligible =
     !!user &&
+    !!currentWorkspace &&
     meta.loaded &&
     meta.data[KEY] === undefined &&
     !currentWorkspace?.is_demo &&
@@ -40,6 +41,11 @@ export function GuideAnnouncement() {
     idx.visible.length > 0;
 
   // Decide; while not eligible, other hints may go ahead.
+  // A failed request must not hold other first-visit hints back for ever.
+  useEffect(() => {
+    if (meta.failed || idx.isError || (user && !currentWorkspace)) setAnnouncementState("settled");
+  }, [meta.failed, idx.isError, user, currentWorkspace]);
+
   useEffect(() => {
     if (!user || !meta.loaded || idx.isLoading) return;
     if (!eligible) {
@@ -87,7 +93,7 @@ export function GuideAnnouncement() {
       }
       description={t(
         "guide.announce.body",
-        "Short how-tos with pictures for every part of re:praesent, in your language. Open it any time with the ? button.",
+        "Short how-tos for every part of re:praesent, in your language. Open it any time with the ? button.",
       )}
       footer={
         <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">

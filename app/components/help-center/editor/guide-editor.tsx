@@ -33,6 +33,7 @@ import {
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/popover";
 import { cn } from "~/lib/utils";
 import { createSlashCommand, type SlashItem } from "./slash-command";
+import { Kbd } from "./kbd-mark";
 import { attachImagePasteAndDrop, uploadAndInsertImages } from "./upload-image";
 
 /**
@@ -72,6 +73,7 @@ export function GuideEditor({
     extensions: [
       StarterKit.configure({ heading: { levels: [2, 3] }, codeBlock: false, link: false }),
       Highlight.configure({ multicolor: false }),
+      Kbd,
       Typography,
       Link.configure({ openOnClick: false, autolink: true, linkOnPaste: true }),
       Image.configure({ inline: false, allowBase64: false }),

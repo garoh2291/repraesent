@@ -13268,10 +13268,10 @@
     "picture": "Picture",
     "pictureHint": "Tap anywhere to close.",
     "pageTitle": "How to use re:praesent",
-    "pageSubtitle": "Short how-tos for every part of the app, with pictures. Search for what you want to do.",
+    "pageSubtitle": "Short how-tos for every part of the app. Search for what you want to do.",
     "contact": {
       "title": "Didn't find it?",
-      "stuck": "Still stuck? We answer here, usually the same day.",
+      "stuck": "Still stuck? Write to us and we answer right here.",
       "write": "Write to us",
       "messages": "Your messages"
     },
@@ -13286,7 +13286,7 @@
     "announce": {
       "titleA": "New:",
       "titleB": "the guide",
-      "body": "Short how-tos with pictures for every part of re:praesent, in your language. Open it any time with the ? button.",
+      "body": "Short how-tos for every part of re:praesent, in your language. Open it any time with the ? button.",
       "later": "Later",
       "open": "Open the guide",
       "startWith": "Good places to start"

@@ -14,7 +14,7 @@ export function ContactCard() {
     <div className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-4 sm:flex-row sm:items-center">
       <div className="flex-1">
         <p className="text-[15px] font-semibold">{t("guide.contact.title", "Didn't find it?")}</p>
-        <p className="mt-0.5 text-[13.5px] text-muted-foreground">{t("guide.contact.stuck", "Still stuck? We answer here, usually the same day.")}</p>
+        <p className="mt-0.5 text-[13.5px] text-muted-foreground">{t("guide.contact.stuck", "Still stuck? Write to us and we answer right here.")}</p>
       </div>
       <div className="flex gap-2">
         <Link to="/help" className="press inline-flex h-10 items-center gap-2 rounded-xl border border-border px-3 text-[14px] font-medium hover:bg-muted">

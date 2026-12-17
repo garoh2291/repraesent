@@ -13270,10 +13270,10 @@
     "picture": "Image",
     "pictureHint": "Touchez n’importe où pour fermer.",
     "pageTitle": "Bien utiliser re:praesent",
-    "pageSubtitle": "De courts tutoriels illustrés pour chaque partie de l’application. Cherchez ce que vous voulez faire.",
+    "pageSubtitle": "De courts tutoriels pour chaque partie de l’application. Cherchez ce que vous voulez faire.",
     "contact": {
       "title": "Vous n’avez pas trouvé ?",
-      "stuck": "Toujours bloqué ? Nous répondons ici, en général le jour même.",
+      "stuck": "Toujours bloqué ? Écrivez-nous, nous répondons ici même.",
       "write": "Écrivez-nous",
       "messages": "Vos messages"
     },
@@ -13288,7 +13288,7 @@
     "announce": {
       "titleA": "Nouveau :",
       "titleB": "le guide",
-      "body": "De courts tutoriels illustrés pour chaque partie de re:praesent, dans votre langue. Ouvrez-les à tout moment avec le bouton ?.",
+      "body": "De courts tutoriels pour chaque partie de re:praesent, dans votre langue. Ouvrez-les à tout moment avec le bouton ?.",
       "later": "Plus tard",
       "open": "Ouvrir le guide",
       "startWith": "Par où commencer"

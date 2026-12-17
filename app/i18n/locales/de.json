@@ -13270,10 +13270,10 @@
     "picture": "Bild",
     "pictureHint": "Zum Schließen irgendwo tippen.",
     "pageTitle": "So nutzen Sie re:praesent",
-    "pageSubtitle": "Kurze Anleitungen mit Bildern zu jedem Teil der App. Suchen Sie einfach nach dem, was Sie tun möchten.",
+    "pageSubtitle": "Kurze Anleitungen zu jedem Teil der App. Suchen Sie einfach nach dem, was Sie tun möchten.",
     "contact": {
       "title": "Nicht gefunden?",
-      "stuck": "Kommen Sie nicht weiter? Wir antworten hier, meist noch am selben Tag.",
+      "stuck": "Kommen Sie nicht weiter? Schreiben Sie uns, wir antworten direkt hier.",
       "write": "Schreiben Sie uns",
       "messages": "Ihre Nachrichten"
     },
@@ -13288,7 +13288,7 @@
     "announce": {
       "titleA": "Neu:",
       "titleB": "die Anleitung",
-      "body": "Kurze Anleitungen mit Bildern zu allen Bereichen von re:praesent, in Ihrer Sprache. Jederzeit erreichbar über das ?-Symbol.",
+      "body": "Kurze Anleitungen zu allen Bereichen von re:praesent, in Ihrer Sprache. Jederzeit erreichbar über das ?-Symbol.",
       "later": "Später",
       "open": "Anleitung öffnen",
       "startWith": "Guter Einstieg"

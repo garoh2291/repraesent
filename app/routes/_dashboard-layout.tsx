@@ -286,6 +286,8 @@ export default function DashboardLayout() {
 function PhoneGuideButton() {
   const { t } = useTranslation();
   const { openGuide } = useGuide();
+  const { currentWorkspace } = useAuthContext();
+  if (!currentWorkspace) return null;
   return (
     <button
       type="button"

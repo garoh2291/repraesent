@@ -41,6 +41,7 @@ export function useMyMetadata() {
   });
   return {
     loaded: query.isSuccess,
+    failed: query.isError,
     data: query.data ?? {},
     set: (key: UserMetadataKey, value?: unknown) => mutation.mutate({ key, value }),
   };

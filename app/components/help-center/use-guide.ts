@@ -54,9 +54,12 @@ export interface GuideSectionWithArticles extends GuideSection {
 export function useGuideIndex() {
   const locale = useGuideLocale();
   const caps = useCapabilities();
+  const { currentWorkspace } = useAuthContext();
   const q = useQuery({
     queryKey: guideKeys.index(locale),
     queryFn: () => getGuideIndex(locale),
+    // Brand views have no workspace; the guide API needs one.
+    enabled: !!currentWorkspace,
     staleTime: 5 * 60_000,
     placeholderData: keepPreviousData,
   });

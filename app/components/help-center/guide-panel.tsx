@@ -26,7 +26,20 @@ import {
 } from "lucide-react";
 import { cn } from "~/lib/utils";
 import { EASE_DRAWER } from "~/lib/motion";
-import { useIsPhone } from "~/lib/hooks/use-is-phone";
+import { useAuthContext } from "~/providers/auth-provider";
+
+/** Below the desktop sidebar breakpoint (lg, 1024px) the guide is a sheet; above it, a dock. */
+function useSheetLayout(): boolean {
+  const [sheet, setSheet] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1023px)");
+    const update = () => setSheet(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  return sheet;
+}
 import { useHelp, useHelpAvailable } from "~/components/support/help-provider";
 import { MarkerCount } from "~/components/notebook/stat";
 import { formatGuideDate } from "./format";
@@ -75,8 +88,9 @@ function isTyping(el: Element | null): boolean {
 export function GuideProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const [slug, setSlug] = useState<string | null>(null);
-  const isPhone = useIsPhone();
+  const isPhone = useSheetLayout();
   const { pathname } = useLocation();
+  const { currentWorkspace } = useAuthContext();
 
   const openGuide = useCallback((s?: string) => {
     setSlug(s ?? null);
@@ -111,7 +125,7 @@ export function GuideProvider({ children }: { children: ReactNode }) {
   return (
     <GuideContext.Provider value={api}>
       {children}
-      {isPhone ? <GuideSheet /> : null}
+      {isPhone && currentWorkspace ? <GuideSheet /> : null}
     </GuideContext.Provider>
   );
 }
@@ -121,9 +135,10 @@ export function GuideProvider({ children }: { children: ReactNode }) {
 /** Rendered by the dashboard layout as the shell's last column (desktop only). */
 export function GuideDock() {
   const { open, closeGuide } = useGuide();
-  const isPhone = useIsPhone();
+  const isPhone = useSheetLayout();
   const reduce = useReducedMotion();
-  if (isPhone) return null;
+  const { currentWorkspace } = useAuthContext();
+  if (isPhone || !currentWorkspace) return null;
   return (
     <AnimatePresence initial={false}>
       {open ? (
@@ -134,7 +149,7 @@ export function GuideDock() {
           animate={reduce ? { opacity: 1 } : { width: 400, opacity: 1 }}
           exit={reduce ? { opacity: 0 } : { width: 0, opacity: 0 }}
           transition={{ duration: 0.28, ease: EASE_DRAWER }}
-          className="hidden h-dvh shrink-0 overflow-hidden border-l border-border bg-card lg:block"
+          className="h-dvh shrink-0 overflow-hidden border-l border-border bg-card"
         >
           <div className="flex h-full w-[400px] flex-col">
             <GuideBrowser mode="dock" onClose={closeGuide} />
@@ -512,7 +527,7 @@ function ContactFooter({ onBeforeOpen }: { onBeforeOpen?: () => void }) {
   if (!available) return null;
   return (
     <footer className="shrink-0 border-t border-border bg-background/60 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
-      <p className="text-[13px] text-muted-foreground">{t("guide.contact.stuck", "Still stuck? We answer here, usually the same day.")}</p>
+      <p className="text-[13px] text-muted-foreground">{t("guide.contact.stuck", "Still stuck? Write to us and we answer right here.")}</p>
       <div className="mt-2 flex gap-2">
         <button
           type="button"

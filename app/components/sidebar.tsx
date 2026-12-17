@@ -557,6 +557,7 @@ export function Sidebar({
             />
           </div>
           {/* Help: the guide first (opens beside the page), "Write to us" inside it. */}
+          {currentWorkspace ? (
           <button
             type="button"
             onClick={() => {
@@ -587,6 +588,7 @@ export function Sidebar({
               </>
             )}
           </button>
+          ) : null}
           {showContactSales && (
             <button
               type="button"

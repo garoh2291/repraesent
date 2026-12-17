@@ -13268,10 +13268,10 @@
     "picture": "Afbeelding",
     "pictureHint": "Tik ergens om te sluiten.",
     "pageTitle": "Zo gebruikt u re:praesent",
-    "pageSubtitle": "Korte uitleg met afbeeldingen voor elk deel van de app. Zoek op wat u wilt doen.",
+    "pageSubtitle": "Korte uitleg voor elk deel van de app. Zoek op wat u wilt doen.",
     "contact": {
       "title": "Niet gevonden?",
-      "stuck": "Komt u er niet uit? We antwoorden hier, meestal dezelfde dag nog.",
+      "stuck": "Komt u er niet uit? Schrijf ons, we antwoorden hier.",
       "write": "Schrijf ons",
       "messages": "Uw berichten"
     },
@@ -13286,7 +13286,7 @@
     "announce": {
       "titleA": "Nieuw:",
       "titleB": "de handleiding",
-      "body": "Korte uitleg met afbeeldingen voor elk deel van re:praesent, in uw taal. Altijd te openen met de ?-knop.",
+      "body": "Korte uitleg voor elk deel van re:praesent, in uw taal. Altijd te openen met de ?-knop.",
       "later": "Later",
       "open": "Handleiding openen",
       "startWith": "Goed om mee te beginnen"

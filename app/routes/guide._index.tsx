@@ -31,7 +31,7 @@ export default function GuideIndexPage() {
           {t("guide.pageTitle", "How to use re:praesent")}
         </h1>
         <p className="mt-3 text-[16px] leading-relaxed text-muted-foreground">
-          {t("guide.pageSubtitle", "Short how-tos for every part of the app, with pictures. Search for what you want to do.")}
+          {t("guide.pageSubtitle", "Short how-tos for every part of the app. Search for what you want to do.")}
         </p>
         <div className="mt-6">
           <SearchField
