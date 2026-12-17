@@ -41,6 +41,7 @@ import { MarkerCount } from "~/components/notebook/stat";
 import { useAgencyRequestCount } from "~/lib/hooks/use-agency-request-count";
 import { useSupportBadges } from "~/components/support/use-support-badges";
 import { useGuide } from "~/components/help-center/guide-panel";
+import { useGuideAvailable } from "~/components/help-center/use-guide";
 import { openCommandPalette } from "~/components/notebook/command-palette";
 import { isMacPlatform } from "~/lib/utils/platform";
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/popover";
@@ -243,6 +244,7 @@ export function Sidebar({
   const [contactOpen, setContactOpen] = useState(false);
   const helpBadges = useSupportBadges();
   const guide = useGuide();
+  const guideAvailable = useGuideAvailable();
   // Root admins: businesses waiting for an agency-mode decision.
   const agencyRequests = useAgencyRequestCount();
 
@@ -557,7 +559,7 @@ export function Sidebar({
             />
           </div>
           {/* Help: the guide first (opens beside the page), "Write to us" inside it. */}
-          {currentWorkspace ? (
+          {guideAvailable ? (
           <button
             type="button"
             onClick={() => {

@@ -33,6 +33,7 @@ import { SettingsGroups } from "~/components/notebook/settings-groups";
 import { applyWaitingUpdate, useUpdateWaiting } from "~/lib/pwa/update-store";
 import { EASE_OUT, SPRING } from "~/lib/motion";
 import { useGuide } from "~/components/help-center/guide-panel";
+import { useGuideAvailable } from "~/components/help-center/use-guide";
 import { useSupportBadges } from "~/components/support/use-support-badges";
 import { useAgencyRequestCount } from "~/lib/hooks/use-agency-request-count";
 import { WorkspaceList, useWorkspaceHint } from "~/components/notebook/workspace-list";
@@ -338,6 +339,7 @@ function MainTiles({
   const sections = useNavSections();
   const support = useSupportBadges();
   const guide = useGuide();
+  const guideAvailable = useGuideAvailable();
   const website = sections?.find((s) => s.key === "website");
   const agencyRequests = useAgencyRequestCount();
   const tiles: Tile[] = [];
@@ -406,7 +408,7 @@ function MainTiles({
     });
   }
   // Help: the guide (how-tos), with "Write to us" inside it.
-  tiles.push({
+  if (guideAvailable) tiles.push({
     key: "help",
     label: support.helpWaiting
       ? `${t("guide.helpNav", "Help")} · ${support.helpWaiting}`

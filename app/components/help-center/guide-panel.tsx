@@ -26,7 +26,6 @@ import {
 } from "lucide-react";
 import { cn } from "~/lib/utils";
 import { EASE_DRAWER } from "~/lib/motion";
-import { useAuthContext } from "~/providers/auth-provider";
 
 /** Below the desktop sidebar breakpoint (lg, 1024px) the guide is a sheet; above it, a dock. */
 function useSheetLayout(): boolean {
@@ -48,6 +47,7 @@ import { ArticleFeedback } from "./article-feedback";
 import { guideIcon } from "./icons";
 import {
   useArticlesForPath,
+  useGuideAvailable,
   useGuideArticle,
   useGuideIndex,
   useGuideSearch,
@@ -90,7 +90,9 @@ export function GuideProvider({ children }: { children: ReactNode }) {
   const [slug, setSlug] = useState<string | null>(null);
   const isPhone = useSheetLayout();
   const { pathname } = useLocation();
-  const { currentWorkspace } = useAuthContext();
+  const available = useGuideAvailable();
+  const availableRef = useRef(available);
+  availableRef.current = available;
 
   const openGuide = useCallback((s?: string) => {
     setSlug(s ?? null);
@@ -108,6 +110,7 @@ export function GuideProvider({ children }: { children: ReactNode }) {
     const onKey = (e: KeyboardEvent) => {
       const isQuestion = e.key === "?" || (e.key === "/" && e.shiftKey);
       if (!isQuestion || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (!availableRef.current) return;
       if (isTyping(document.activeElement)) return;
       if (window.location.pathname.startsWith("/guide")) return;
       e.preventDefault();
@@ -125,7 +128,7 @@ export function GuideProvider({ children }: { children: ReactNode }) {
   return (
     <GuideContext.Provider value={api}>
       {children}
-      {isPhone && currentWorkspace ? <GuideSheet /> : null}
+      {isPhone && available ? <GuideSheet /> : null}
     </GuideContext.Provider>
   );
 }
@@ -137,8 +140,8 @@ export function GuideDock() {
   const { open, closeGuide } = useGuide();
   const isPhone = useSheetLayout();
   const reduce = useReducedMotion();
-  const { currentWorkspace } = useAuthContext();
-  if (isPhone || !currentWorkspace) return null;
+  const available = useGuideAvailable();
+  if (isPhone || !available) return null;
   return (
     <AnimatePresence initial={false}>
       {open ? (

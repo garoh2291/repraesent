@@ -8,7 +8,7 @@ import { useAuthContext } from "~/providers/auth-provider";
 import { useMyMetadata } from "~/lib/api/user-metadata";
 import { EASE_DRAWER } from "~/lib/motion";
 import { useGuide } from "./guide-panel";
-import { useGuideIndex } from "./use-guide";
+import { useGuideAvailable, useGuideIndex } from "./use-guide";
 import { setAnnouncementState } from "./announcement-store";
 
 const KEY = "announce.help_center" as const;
@@ -27,13 +27,14 @@ export function GuideAnnouncement() {
   const { pathname } = useLocation();
   const meta = useMyMetadata();
   const idx = useGuideIndex();
+  const available = useGuideAvailable();
   const guide = useGuide();
   const [open, setOpen] = useState(false);
   const answered = useRef(false);
 
   const eligible =
     !!user &&
-    !!currentWorkspace &&
+    available &&
     meta.loaded &&
     meta.data[KEY] === undefined &&
     !currentWorkspace?.is_demo &&
@@ -43,8 +44,8 @@ export function GuideAnnouncement() {
   // Decide; while not eligible, other hints may go ahead.
   // A failed request must not hold other first-visit hints back for ever.
   useEffect(() => {
-    if (meta.failed || idx.isError || (user && !currentWorkspace)) setAnnouncementState("settled");
-  }, [meta.failed, idx.isError, user, currentWorkspace]);
+    if (meta.failed || idx.isError || (user && !available)) setAnnouncementState("settled");
+  }, [meta.failed, idx.isError, user, available]);
 
   useEffect(() => {
     if (!user || !meta.loaded || idx.isLoading) return;

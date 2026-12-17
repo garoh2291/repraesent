@@ -19,7 +19,7 @@ import {
   BookOpen,
 } from "lucide-react";
 import { useHelpAvailable } from "~/components/support/help-provider";
-import { useGuideIndex } from "~/components/help-center/use-guide";
+import { useGuideAvailable, useGuideIndex } from "~/components/help-center/use-guide";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "~/components/ui/dialog";
 import { useAuthContext } from "~/providers/auth-provider";
 import { usePilotFeatures } from "~/lib/feature-flags";
@@ -97,6 +97,7 @@ export function CommandPalette() {
   const isDemo = currentWorkspace?.is_demo === true;
   const helpAvailable = useHelpAvailable().available;
   const guideArticles = useGuideIndex().visible;
+  const guideAvailable = useGuideAvailable();
 
   const destinations = useMemo<Item[]>(() => {
     if (!sections) return [];
@@ -142,7 +143,7 @@ export function CommandPalette() {
       });
     }
     // The guide: the page itself, then every article this workspace can use.
-    out.push({ id: "guide", label: t("guide.title", "Guide"), hint: t("guide.helpNav", "Help"), icon: BookOpen, to: "/guide" });
+    if (guideAvailable) out.push({ id: "guide", label: t("guide.title", "Guide"), hint: t("guide.helpNav", "Help"), icon: BookOpen, to: "/guide" });
     for (const a of guideArticles) {
       out.push({ id: `guide-${a.slug}`, label: a.title, hint: t("guide.title", "Guide"), icon: BookOpen, to: `/guide/${a.slug}` });
     }
@@ -161,7 +162,7 @@ export function CommandPalette() {
       });
     }
     return out;
-  }, [sections, pilot, isDemo, isRootAdmin, helpAvailable, currentWorkspace, t, guideArticles]);
+  }, [sections, pilot, isDemo, isRootAdmin, helpAvailable, currentWorkspace, t, guideArticles, guideAvailable]);
 
   const { openCompose } = useComposeEmail();
   const canEdit = useCanEditLeads();

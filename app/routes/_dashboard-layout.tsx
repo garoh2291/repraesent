@@ -40,6 +40,7 @@ import { DailyPrefetch } from "~/components/notebook/daily-prefetch";
 import { SearchHint } from "~/components/notebook/search-hint";
 import { GuideDock, GuideProvider, useGuide } from "~/components/help-center/guide-panel";
 import { GuideAnnouncement } from "~/components/help-center/guide-announcement";
+import { useGuideAvailable } from "~/components/help-center/use-guide";
 export default function DashboardLayout() {
   const { user, currentWorkspace } = useAuthContext();
   const location = useLocation();
@@ -286,8 +287,7 @@ export default function DashboardLayout() {
 function PhoneGuideButton() {
   const { t } = useTranslation();
   const { openGuide } = useGuide();
-  const { currentWorkspace } = useAuthContext();
-  if (!currentWorkspace) return null;
+  if (!useGuideAvailable()) return null;
   return (
     <button
       type="button"

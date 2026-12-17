@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { EditorContent, useEditor, useEditorState, type Editor } from "@tiptap/react";
+import { createDocument, getHTMLFromFragment } from "@tiptap/core";
+import type { Schema } from "@tiptap/pm/model";
 import { BubbleMenu } from "@tiptap/react/menus";
 import StarterKit from "@tiptap/starter-kit";
 import Image from "@tiptap/extension-image";
@@ -57,6 +59,10 @@ export function GuideEditor({
 }) {
   const { t } = useTranslation();
   const lastEmitted = useRef(value);
+  // TipTap rewrites the HTML it is given (line breaks, attribute order). What
+  // it made of the last outside value, and that value: when the content is back
+  // to it, report the original text so opening an article is not a change.
+  const baseline = useRef<{ html: string | null; value: string }>({ html: null, value: value || "" });
   const labels = useMemo(
     () => ({
       uploading: t("guideAdmin.editor.uploading", "Uploading the picture…"),
@@ -95,9 +101,14 @@ export function GuideEditor({
       },
     },
     onUpdate: ({ editor: ed }) => {
-      const html = ed.isEmpty ? "" : ed.getHTML();
-      lastEmitted.current = html;
-      onChange(html);
+      // The editor keeps an empty paragraph at the end to type into; not content.
+      const html = ed.isEmpty ? "" : ed.getHTML().replace(/(<p><\/p>)+$/, "");
+      const base = baseline.current;
+      if (base.html === null) base.html = normalizeHtml(base.value, ed.schema);
+      const out = html === base.html ? base.value : html;
+      if (out === lastEmitted.current) return;
+      lastEmitted.current = out;
+      onChange(out);
     },
     immediatelyRender: false,
   });
@@ -125,6 +136,7 @@ export function GuideEditor({
     if (value === lastEmitted.current) return;
     lastEmitted.current = value;
     editor.commands.setContent(value || "", { emitUpdate: false });
+    baseline.current = { html: null, value: value || "" };
   }, [value, editor]);
 
   if (!editor) {
@@ -386,4 +398,12 @@ export function FieldLabel({ children, htmlFor }: { children: ReactNode; htmlFor
       {children}
     </label>
   );
+}
+
+/** What the editor's getHTML() returns for this HTML ("" when empty). */
+function normalizeHtml(value: string, schema: Schema): string {
+  if (!value) return "";
+  const doc = createDocument(value, schema);
+  const empty = doc.childCount === 1 && doc.firstChild?.isTextblock && doc.firstChild.content.size === 0;
+  return empty ? "" : getHTMLFromFragment(doc.content, schema);
 }

@@ -51,15 +51,23 @@ export interface GuideSectionWithArticles extends GuideSection {
   articles: GuideArticleItem[];
 }
 
+/**
+ * Who gets the guide: a business workspace. Brand dashboards (doorboost_brand)
+ * have none of the screens the articles describe, and no workspace = no API.
+ */
+export function useGuideAvailable(): boolean {
+  const { currentWorkspace } = useAuthContext();
+  return !!currentWorkspace && currentWorkspace.type !== "doorboost_brand";
+}
+
 export function useGuideIndex() {
   const locale = useGuideLocale();
   const caps = useCapabilities();
-  const { currentWorkspace } = useAuthContext();
+  const available = useGuideAvailable();
   const q = useQuery({
     queryKey: guideKeys.index(locale),
     queryFn: () => getGuideIndex(locale),
-    // Brand views have no workspace; the guide API needs one.
-    enabled: !!currentWorkspace,
+    enabled: available,
     staleTime: 5 * 60_000,
     placeholderData: keepPreviousData,
   });
