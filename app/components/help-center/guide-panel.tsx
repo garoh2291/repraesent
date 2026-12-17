@@ -92,7 +92,8 @@ export function GuideProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "?" || e.metaKey || e.ctrlKey || e.altKey) return;
+      const isQuestion = e.key === "?" || (e.key === "/" && e.shiftKey);
+      if (!isQuestion || e.metaKey || e.ctrlKey || e.altKey) return;
       if (isTyping(document.activeElement)) return;
       if (window.location.pathname.startsWith("/guide")) return;
       e.preventDefault();
