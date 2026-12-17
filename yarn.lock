@@ -1923,6 +1923,11 @@
   resolved "https://registry.yarnpkg.com/@tiptap/extension-heading/-/extension-heading-3.30.2.tgz#64b47545b0050635c5222fc2b518124da5305205"
   integrity sha512-PblDvgSJ05p1t6hzyPi02xeiBjB0M2abReoGEImqSWCy79UqnAGacgsZo4EeEawtJV1NEP8chhvmX+nRtzdT1A==
 
+"@tiptap/extension-highlight@3.30.2":
+  version "3.30.2"
+  resolved "https://registry.yarnpkg.com/@tiptap/extension-highlight/-/extension-highlight-3.30.2.tgz#81d037884e64b5616eaa29a327aa843dda7dc707"
+  integrity sha512-LY1/LTEluP/z82JkoPVE3ffCVO7Bt6ltVeBMXsfb6S7GLS8eXput2KU1XlyLqTCQADvjaS1oTMfaplH+tS7Meg==
+
 "@tiptap/extension-horizontal-rule@3.30.2":
   version "3.30.2"
   resolved "https://registry.yarnpkg.com/@tiptap/extension-horizontal-rule/-/extension-horizontal-rule-3.30.2.tgz#2fb3b50e441c1c5625310fb704433b3f23e3d1a3"
@@ -1980,10 +1985,20 @@
   resolved "https://registry.yarnpkg.com/@tiptap/extension-strike/-/extension-strike-3.30.2.tgz#361385d61b15b147c56119e069f29afc0c269727"
   integrity sha512-fBLxMXz6hYIURzLOD+/L6aVATztsKham00ANWmGi13vN0hx2lQMYZffN+gR+QqiCDfMQxBXzrf5a7tJuDiQHLQ==
 
+"@tiptap/extension-table@3.30.2":
+  version "3.30.2"
+  resolved "https://registry.yarnpkg.com/@tiptap/extension-table/-/extension-table-3.30.2.tgz#f5ec0f3350d82b7eeb67d5c37a7a80ed5b5f55f6"
+  integrity sha512-zWp0ehZnx6N5lwRa8anSTn17GBEF3wxHXfOJGbBugf4Vwmp5keUEAXrgeIS4j7gIdxjN3XawdwjuMImG93N+Fg==
+
 "@tiptap/extension-text@3.30.2":
   version "3.30.2"
   resolved "https://registry.yarnpkg.com/@tiptap/extension-text/-/extension-text-3.30.2.tgz#ff9d53430c516406a628ad2b057be074139735d8"
   integrity sha512-n/iZnirgRmXet6f97kolAnP3j8DsgLSiTbz/KLWc8eBYiFmkjRzkuisOm5xuGdfGIxwpB4x3tlSF4ef4DLnbRg==
+
+"@tiptap/extension-typography@3.30.2":
+  version "3.30.2"
+  resolved "https://registry.yarnpkg.com/@tiptap/extension-typography/-/extension-typography-3.30.2.tgz#944d558edf7e4a767ac40782cd5c818bb96281a6"
+  integrity sha512-kQ+6Vxo+WVLtb6e1kiE59STSUExd8gTW9vuD1S3sBhUaYKRLfGYhiO7tiwvvA1SGlv+CphOKrwOoJg6d+5BU3g==
 
 "@tiptap/extension-underline@3.30.2", "@tiptap/extension-underline@^3.30.2":
   version "3.30.2"
@@ -2055,6 +2070,11 @@
     "@tiptap/extension-underline" "3.30.2"
     "@tiptap/extensions" "3.30.2"
     "@tiptap/pm" "3.30.2"
+
+"@tiptap/suggestion@3.30.2":
+  version "3.30.2"
+  resolved "https://registry.yarnpkg.com/@tiptap/suggestion/-/suggestion-3.30.2.tgz#47ef95de0bb742ec28889ebda2b222c572d86e6e"
+  integrity sha512-qsQv+rlh5ik9G1n+SGLak69JoLQAFwdtQRjGpABYxx5USc14J7hrR1K8sj9tnWymX1fKXfJOlz+Dimcb1kDhWA==
 
 "@ts-morph/common@~0.27.0":
   version "0.27.0"

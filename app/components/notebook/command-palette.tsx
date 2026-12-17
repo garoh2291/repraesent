@@ -16,8 +16,10 @@ import {
   Settings,
   Users,
   LifeBuoy,
+  BookOpen,
 } from "lucide-react";
 import { useHelpAvailable } from "~/components/support/help-provider";
+import { useGuideAvailable, useGuideIndex } from "~/components/help-center/use-guide";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "~/components/ui/dialog";
 import { useAuthContext } from "~/providers/auth-provider";
 import { usePilotFeatures } from "~/lib/feature-flags";
@@ -94,6 +96,8 @@ export function CommandPalette() {
     currentWorkspace?.is_root === true && currentWorkspace.member_role === "admin";
   const isDemo = currentWorkspace?.is_demo === true;
   const helpAvailable = useHelpAvailable().available;
+  const guideArticles = useGuideIndex().visible;
+  const guideAvailable = useGuideAvailable();
 
   const destinations = useMemo<Item[]>(() => {
     if (!sections) return [];
@@ -122,7 +126,7 @@ export function CommandPalette() {
     for (const it of SETTINGS_NAV) {
       if (it.to === "/settings/integrations" && !(pilot.integrations || isDemo)) continue;
       if (currentWorkspace?.via_agency_id && PERSONAL_SETTINGS.has(it.to)) continue;
-      if ((it.to === "/settings/onboarding" || it.to === "/settings/support") && !isRootAdmin) continue;
+      if ((it.to === "/settings/onboarding" || it.to === "/settings/support" || it.to === "/settings/guide") && !isRootAdmin) continue;
       if (
         it.to === "/settings/confirmation-emails" &&
         !currentWorkspace?.services?.some(
@@ -137,6 +141,11 @@ export function CommandPalette() {
         icon: it.Icon ?? Settings,
         to: it.to,
       });
+    }
+    // The guide: the page itself, then every article this workspace can use.
+    if (guideAvailable) out.push({ id: "guide", label: t("guide.title", "Guide"), hint: t("guide.helpNav", "Help"), icon: BookOpen, to: "/guide" });
+    for (const a of guideArticles) {
+      out.push({ id: `guide-${a.slug}`, label: a.title, hint: t("guide.title", "Guide"), icon: BookOpen, to: `/guide/${a.slug}` });
     }
     if (helpAvailable) {
       out.push({ id: "help", label: t("help.nav", "Help & changes"), icon: LifeBuoy, to: "/help" });
@@ -153,7 +162,7 @@ export function CommandPalette() {
       });
     }
     return out;
-  }, [sections, pilot, isDemo, isRootAdmin, helpAvailable, currentWorkspace, t]);
+  }, [sections, pilot, isDemo, isRootAdmin, helpAvailable, currentWorkspace, t, guideArticles, guideAvailable]);
 
   const { openCompose } = useComposeEmail();
   const canEdit = useCanEditLeads();

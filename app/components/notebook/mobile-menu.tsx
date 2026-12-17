@@ -32,6 +32,8 @@ import { cn } from "~/lib/utils";
 import { SettingsGroups } from "~/components/notebook/settings-groups";
 import { applyWaitingUpdate, useUpdateWaiting } from "~/lib/pwa/update-store";
 import { EASE_OUT, SPRING } from "~/lib/motion";
+import { useGuide } from "~/components/help-center/guide-panel";
+import { useGuideAvailable } from "~/components/help-center/use-guide";
 import { useSupportBadges } from "~/components/support/use-support-badges";
 import { useAgencyRequestCount } from "~/lib/hooks/use-agency-request-count";
 import { WorkspaceList, useWorkspaceHint } from "~/components/notebook/workspace-list";
@@ -336,6 +338,8 @@ function MainTiles({
   const nav = useNavModel();
   const sections = useNavSections();
   const support = useSupportBadges();
+  const guide = useGuide();
+  const guideAvailable = useGuideAvailable();
   const website = sections?.find((s) => s.key === "website");
   const agencyRequests = useAgencyRequestCount();
   const tiles: Tile[] = [];
@@ -403,18 +407,21 @@ function MainTiles({
       active: location.pathname === "/billing",
     });
   }
-  if (support.helpAvailable) {
-    tiles.push({
-      key: "help",
-      label: support.helpWaiting
-        ? `${t("help.nav", "Help & changes")} · ${support.helpWaiting}`
-        : t("help.nav", "Help & changes"),
-      hint: t("nav.mobileMenu.hints.help", "Something broken, or a change on your site"),
-      icon: LifeBuoy,
-      to: "/help",
-      active: location.pathname.startsWith("/help"),
-    });
-  }
+  // Help: the guide (how-tos), with "Write to us" inside it.
+  if (guideAvailable) tiles.push({
+    key: "help",
+    label: support.helpWaiting
+      ? `${t("guide.helpNav", "Help")} · ${support.helpWaiting}`
+      : t("guide.helpNav", "Help"),
+    hint: t("guide.helpHint", "How-tos, and writing to us"),
+    icon: LifeBuoy,
+    onClick: () => {
+      onNavigate();
+      // Let the menu sheet leave before the guide sheet comes up.
+      setTimeout(() => guide.openGuide(), 260);
+    },
+    active: location.pathname.startsWith("/help") || location.pathname.startsWith("/guide"),
+  });
   if (nav.showContactSales) {
     tiles.push({
       key: "contact",

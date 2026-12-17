@@ -5,7 +5,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useAuthContext } from "~/providers/auth-provider";
 import { Sidebar } from "~/components/sidebar";
 import { Button } from "~/components/ui/button";
-import { AlertTriangle, Menu, Search } from "lucide-react";
+import { AlertTriangle, CircleHelp, Menu, Search } from "lucide-react";
 import { MobileMenu } from "~/components/notebook/mobile-menu";
 import { getWorkspaceInvoices } from "~/lib/api/workspaces";
 import { updateUserLocale } from "~/lib/api/auth";
@@ -38,6 +38,9 @@ import { PageSkeleton } from "~/components/notebook/page-skeleton";
 import { PageErrorBoundary } from "~/components/notebook/page-error-boundary";
 import { DailyPrefetch } from "~/components/notebook/daily-prefetch";
 import { SearchHint } from "~/components/notebook/search-hint";
+import { GuideDock, GuideProvider, useGuide } from "~/components/help-center/guide-panel";
+import { GuideAnnouncement } from "~/components/help-center/guide-announcement";
+import { useGuideAvailable } from "~/components/help-center/use-guide";
 export default function DashboardLayout() {
   const { user, currentWorkspace } = useAuthContext();
   const location = useLocation();
@@ -130,6 +133,7 @@ export default function DashboardLayout() {
     <DealFlowProvider>
     <QuickCreateProvider>
     <HelpProvider>
+    <GuideProvider>
     <SupportLive />
     <div data-app-shell="" className="flex h-dvh overflow-hidden bg-background">
       {/* Desktop sidebar — the ink column */}
@@ -183,6 +187,7 @@ export default function DashboardLayout() {
               </div>
             </>
           )}
+          <PhoneGuideButton />
           {sections ? (
             <button
               type="button"
@@ -252,9 +257,12 @@ export default function DashboardLayout() {
           <div aria-hidden className="h-[calc(4rem+env(safe-area-inset-bottom))] shrink-0 lg:hidden" />
         ) : null}
       </main>
+      {/* The guide: a dock beside the page on the web (phones: a sheet). */}
+      <GuideDock />
       {/* Slow page change: a thin ink line runs at the top edge. */}
       {showPending || resuming ? <div className="rp-nav-progress" aria-hidden /> : null}
       <DailyPrefetch />
+      <GuideAnnouncement />
       {sections ? <SearchHint /> : null}
 
       {sections ? (
@@ -266,10 +274,28 @@ export default function DashboardLayout() {
 
       <SyncCompleteModal />
     </div>
+    </GuideProvider>
     </HelpProvider>
     </QuickCreateProvider>
     </DealFlowProvider>
     </LeadFlowProvider>
     </ReviewAskProvider>
+  );
+}
+
+/** Phones: the guide's "?" in the top bar, next to search. */
+function PhoneGuideButton() {
+  const { t } = useTranslation();
+  const { openGuide } = useGuide();
+  if (!useGuideAvailable()) return null;
+  return (
+    <button
+      type="button"
+      onClick={() => openGuide()}
+      className="press flex size-11 items-center justify-center rounded-xl border border-border text-muted-foreground hover:bg-muted hover:text-foreground"
+      aria-label={t("guide.open", "Open the guide")}
+    >
+      <CircleHelp className="h-4 w-4" />
+    </button>
   );
 }

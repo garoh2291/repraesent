@@ -1479,3 +1479,184 @@ html {
   border: 1px solid color-mix(in srgb, var(--marker) 70%, var(--foreground) 6%);
   box-shadow: 0 1px 0 color-mix(in srgb, var(--marker-ink) 12%, transparent);
 }
+
+/* ── Guide articles (HELP_CENTER_PLAN.md) ─────────────────────────────────
+   A page from a well-kept manual: ink text on paper, steps counted in
+   marker-yellow discs (the one loud thing), button names swiped with the
+   marker, "Good to know" on a soft yellow note. Same rules in the editor
+   (.help-prose inside .guide-editor) so what root types is what customers read. */
+.help-prose {
+  color: var(--foreground);
+  font-size: 15.5px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.help-prose > :first-child { margin-top: 0; }
+.help-prose > :last-child { margin-bottom: 0; }
+.help-prose p { margin: 0 0 0.9em; }
+.help-prose h2,
+.help-prose h3,
+.help-prose h4 {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  font-weight: 600;
+  margin: 1.8em 0 0.55em;
+  text-wrap: balance;
+}
+.help-prose h2 { font-size: 1.3em; }
+.help-prose h3 { font-size: 1.1em; }
+.help-prose h4 { font-size: 1em; }
+.help-prose strong, .help-prose b { font-weight: 600; }
+.help-prose a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--foreground) 30%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 120ms ease-out;
+}
+.help-prose a:hover { text-decoration-color: var(--foreground); }
+.help-prose mark {
+  color: inherit;
+  background-color: transparent;
+  background-image: linear-gradient(100deg, transparent 0.15em, var(--marker) 0.15em, var(--marker) calc(100% - 0.1em), transparent calc(100% - 0.1em));
+  background-size: 100% 62%;
+  background-position: 0 75%;
+  background-repeat: no-repeat;
+  padding-inline: 0.15em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.help-prose ul,
+.help-prose ol { margin: 0 0 1em; padding: 0; list-style: none; }
+.help-prose li { position: relative; margin: 0.4em 0; }
+.help-prose li > p { margin: 0 0 0.35em; }
+.help-prose ul > li { padding-left: 1.25em; }
+.help-prose ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0.2em;
+  top: 0.8em;
+  width: 0.5em;
+  height: 1.5px;
+  background: currentColor;
+  opacity: 0.55;
+}
+/* Steps: a real sequence, so they are counted. */
+.help-prose ol { counter-reset: step; }
+.help-prose ol > li {
+  counter-increment: step;
+  padding-left: 2.35em;
+  min-height: 1.75em;
+  margin: 0.75em 0;
+}
+.help-prose ol > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0.05em;
+  width: 1.65em;
+  height: 1.65em;
+  border-radius: 999px;
+  background: var(--marker);
+  color: #141516;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85em;
+  line-height: 1.65em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.help-prose ol ol > li::before,
+.help-prose ul ol > li::before { background: var(--marker-soft); }
+.help-prose blockquote {
+  margin: 1.4em 0;
+  padding: 0.85em 1.05em;
+  border-radius: 12px;
+  background: var(--marker-soft);
+  border: 1px solid color-mix(in srgb, var(--marker) 70%, var(--foreground) 6%);
+  color: color-mix(in srgb, var(--foreground) 88%, var(--marker-ink));
+  font-size: 0.95em;
+}
+.help-prose blockquote p:last-child { margin-bottom: 0; }
+.help-prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.1em 0;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 0 rgba(20, 21, 22, 0.04), 0 12px 28px -18px rgba(20, 21, 22, 0.35);
+  cursor: zoom-in;
+  background: var(--card);
+}
+.help-prose code,
+.help-prose kbd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.86em;
+}
+.help-prose code {
+  padding: 0.1em 0.35em;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--foreground) 6%, transparent);
+}
+.help-prose kbd {
+  padding: 0.05em 0.4em;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  background: var(--card);
+}
+.help-prose pre {
+  margin: 1em 0;
+  padding: 0.9em 1em;
+  border-radius: 10px;
+  background: #141516;
+  color: #f5f4f1;
+  overflow-x: auto;
+}
+.help-prose pre code { background: none; padding: 0; color: inherit; }
+.help-prose hr { border: 0; border-top: 1px dashed var(--border); margin: 2em 0; }
+.help-prose table {
+  width: 100%;
+  margin: 1em 0;
+  border-collapse: collapse;
+  font-size: 0.93em;
+  display: block;
+  overflow-x: auto;
+}
+.help-prose th,
+.help-prose td {
+  border-bottom: 1px solid var(--border);
+  padding: 0.5em 0.75em 0.5em 0;
+  text-align: left;
+  vertical-align: top;
+}
+.help-prose th { font-weight: 600; }
+.help-prose--compact { font-size: 14.5px; line-height: 1.6; }
+.help-prose--compact h2 { font-size: 1.15em; margin-top: 1.5em; }
+.help-prose--compact img { margin: 0.9em 0; border-radius: 10px; }
+/* Guide editor: same look as the reader, plus editing affordances. */
+.guide-editor-content .is-empty::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: color-mix(in srgb, var(--muted-foreground) 75%, transparent);
+}
+.guide-editor-content img.ProseMirror-selectednode {
+  outline: 3px solid var(--marker);
+  outline-offset: 2px;
+}
+.guide-editor-content img { cursor: default; }
+.guide-editor-content table { display: table; table-layout: fixed; }
+.guide-editor-content td,
+.guide-editor-content th { border: 1px solid var(--border); padding: 0.4em 0.6em; position: relative; }
+.guide-editor-content .selectedCell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--marker) 30%, transparent);
+  pointer-events: none;
+}

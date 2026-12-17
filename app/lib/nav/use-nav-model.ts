@@ -79,6 +79,7 @@ export function useNavModel() {
           ? pilot.integrations || isDemoWorkspace
           : item.to === "/settings/onboarding" ||
               item.to === "/settings/support" ||
+              item.to === "/settings/guide" ||
               item.to === "/settings/agencies"
               ? isRootAdmin
               : item.to === "/settings/agency"

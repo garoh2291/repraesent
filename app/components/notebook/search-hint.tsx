@@ -3,6 +3,8 @@ import { useTranslation } from "react-i18next";
 import { Search } from "lucide-react";
 import { useAuthContext } from "~/providers/auth-provider";
 import { CoachHint, hintPrimaryClass } from "~/components/notebook/coach-hint";
+import { useAnnouncementState } from "~/components/help-center/announcement-store";
+import { useGuide } from "~/components/help-center/guide-panel";
 
 /**
  * First time on this device: point once at search (the header button on
@@ -33,6 +35,9 @@ export function SearchHint() {
   const { user } = useAuthContext();
   const userId = user?.id ?? null;
   const [show, setShow] = useState(false);
+  // The guide announcement goes first; this hint waits until it is answered.
+  const announcement = useAnnouncementState();
+  const guideOpen = useGuide().open;
 
   // Decided in an effect: localStorage isn't there during server rendering.
   useEffect(() => {
@@ -44,7 +49,7 @@ export function SearchHint() {
     setShow(false);
   }, [userId]);
 
-  if (!show) return null;
+  if (!show || announcement !== "settled" || guideOpen) return null;
   return (
     <CoachHint
       selector="[data-search-hint]"

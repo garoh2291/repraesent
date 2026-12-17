@@ -24,6 +24,7 @@ const SECTIONS = [
   { match: "/settings/pipelines", key: "pipelines" },
   { match: "/settings/onboarding", key: "onboarding" },
   { match: "/settings/support", key: "support" },
+  { match: "/settings/guide", key: "guide" },
   { match: "/settings/agencies", key: "agencies" },
   { match: "/settings/agency", key: "agency" },
   { match: "/settings/activity", key: "activity" },
