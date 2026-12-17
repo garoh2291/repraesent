@@ -40,6 +40,7 @@ import { useToday } from "~/lib/hooks/useToday";
 import { MarkerCount } from "~/components/notebook/stat";
 import { useAgencyRequestCount } from "~/lib/hooks/use-agency-request-count";
 import { useSupportBadges } from "~/components/support/use-support-badges";
+import { useGuide } from "~/components/help-center/guide-panel";
 import { openCommandPalette } from "~/components/notebook/command-palette";
 import { isMacPlatform } from "~/lib/utils/platform";
 import { Popover, PopoverContent, PopoverTrigger } from "~/components/ui/popover";
@@ -241,6 +242,7 @@ export function Sidebar({
   const currentHint = currentWorkspace ? hintOf(currentWorkspace) : null;
   const [contactOpen, setContactOpen] = useState(false);
   const helpBadges = useSupportBadges();
+  const guide = useGuide();
   // Root admins: businesses waiting for an agency-mode decision.
   const agencyRequests = useAgencyRequestCount();
 
@@ -554,19 +556,37 @@ export function Sidebar({
               persistToDb
             />
           </div>
-          {helpBadges.helpAvailable && (
-            <NavLink to="/help" isActive={navPath.startsWith("/help")} onClick={onClose}>
-              <LifeBuoy className="h-4 w-4 shrink-0" aria-hidden />
-              {collapsed ? (
-                <span className="sr-only">{t("help.nav", "Help & changes")}</span>
-              ) : (
-                <>
-                  <span className="truncate">{t("help.nav", "Help & changes")}</span>
-                  {helpBadges.helpWaiting > 0 ? <MarkerCount n={helpBadges.helpWaiting} dark className="ml-auto" /> : null}
-                </>
-              )}
-            </NavLink>
-          )}
+          {/* Help: the guide first (opens beside the page), "Write to us" inside it. */}
+          <button
+            type="button"
+            onClick={() => {
+              onClose?.();
+              guide.toggleGuide();
+            }}
+            aria-pressed={guide.open}
+            title={collapsed ? t("guide.helpNav", "Help") : undefined}
+            className={cn(
+              "flex w-full items-center rounded-lg border-l-2 py-2 text-[13px] font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/25",
+              collapsed ? "justify-center px-0" : "gap-2.5 px-3",
+              guide.open || navPath.startsWith("/guide") || navPath.startsWith("/help")
+                ? "border-marker bg-white/[0.07] text-white"
+                : "border-transparent text-white/55 hover:bg-white/5 hover:text-white/85",
+            )}
+          >
+            <LifeBuoy className="h-4 w-4 shrink-0" aria-hidden />
+            {collapsed ? (
+              <span className="sr-only">{t("guide.helpNav", "Help")}</span>
+            ) : (
+              <>
+                <span className="truncate">{t("guide.helpNav", "Help")}</span>
+                {helpBadges.helpWaiting > 0 ? (
+                  <MarkerCount n={helpBadges.helpWaiting} dark className="ml-auto" />
+                ) : (
+                  <kbd className="ml-auto rounded border border-white/15 px-1.5 text-[11px] font-normal text-white/40">?</kbd>
+                )}
+              </>
+            )}
+          </button>
           {showContactSales && (
             <button
               type="button"

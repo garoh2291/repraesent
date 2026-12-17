@@ -17,6 +17,7 @@ import {
   Store,
   User,
   Users,
+  BookOpen,
 } from "lucide-react";
 import { OpenAiMark } from "~/components/icons/openai-mark";
 
@@ -137,6 +138,12 @@ export const SETTINGS_NAV = [
     to: "/settings/support",
     labelKey: "settings.tabs.support",
     Icon: Headset,
+    group: "root",
+  },
+  {
+    to: "/settings/guide",
+    labelKey: "settings.navLabels.guide",
+    Icon: BookOpen,
     group: "root",
   },
   {
